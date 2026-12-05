@@ -1,0 +1,22 @@
+id: congestion-access-r2
+fault_class: congestion
+mode: LIVE
+summary: Rate-limit traffic-gen to 1mbit on access-r2 eth4. Queueing appears under load.
+target:
+  container: clab-netsentinel-lab-access-r2
+  interface: eth4
+inject:
+  command: tc qdisc replace dev eth4 root tbf rate 1mbit burst 32kbit latency 400ms
+expected_evidence:
+  telemetry:
+    - queue_depth_pct rises on access-r2 eth4
+    - traffic-gen throughput falls to roughly 1mbit
+    - latency rises for bulk transfers, DNS/HTTP still responsive
+  classification: congestion
+  root_cause_device: access-r2
+recovery:
+  command: tc qdisc del dev eth4 root
+  verification:
+    - throughput recovers
+    - queue depth returns to baseline
+max_duration_seconds: 180

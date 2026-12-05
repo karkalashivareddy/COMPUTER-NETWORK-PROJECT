@@ -1,0 +1,22 @@
+id: packet-loss-core-r1
+fault_class: packet_loss
+mode: LIVE
+summary: Inject 20% loss on core-r1 eth2. Services remain reachable but degrade.
+target:
+  container: clab-netsentinel-lab-core-r1
+  interface: eth2
+inject:
+  command: tc qdisc replace dev eth2 root netem loss 20%
+expected_evidence:
+  telemetry:
+    - probe loss_pct rises to roughly 20% for paths crossing core-r1
+    - retransmit and timeout counters increase
+    - TCP throughput to web-srv drops
+  classification: packet_loss
+  root_cause_device: core-r1
+recovery:
+  command: tc qdisc del dev eth2 root
+  verification:
+    - probe loss_pct returns to 0
+    - web-srv remains reachable
+max_duration_seconds: 180

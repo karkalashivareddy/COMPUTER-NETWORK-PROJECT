@@ -1,0 +1,1341 @@
+{
+  "model_version": "20261205T061434Z-sim-v1",
+  "trained_at": "2026-12-05T06:14:34.339009+00:00",
+  "dataset_mode": "SIMULATED_OFFLINE",
+  "dataset_manifest": "datasets/manifests/simulated_episodes_v1.json",
+  "random_state": 42,
+  "feature_schema": {
+    "numeric": [
+      "link_down_count",
+      "neighbor_loss_count",
+      "packet_loss_pct",
+      "latency_ms_p95",
+      "jitter_ms",
+      "queue_depth_pct",
+      "dns_failure_rate",
+      "retransmit_rate",
+      "interface_error_rate",
+      "route_change_count",
+      "timeout_count",
+      "availability_pct"
+    ],
+    "text": "log_text"
+  },
+  "forbidden_features": [
+    "episode_id",
+    "fault_class",
+    "file_path",
+    "filename",
+    "ground_truth",
+    "label",
+    "scenario_id",
+    "seed",
+    "split"
+  ],
+  "models": {
+    "logs_only": {
+      "name": "logs_only",
+      "task": "supervised_fault_classification",
+      "feature_mode": "logs_only",
+      "features": [
+        "log_text"
+      ],
+      "metrics": {
+        "train": {
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "healthy_false_positive_rate": 0.0,
+          "healthy_false_positives": 0,
+          "healthy_total": 28,
+          "per_class": {
+            "healthy": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "link_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "router_unavailable": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "packet_loss": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "high_latency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "dns_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "congestion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "healthy",
+              "link_failure",
+              "router_unavailable",
+              "packet_loss",
+              "high_latency",
+              "dns_failure",
+              "congestion"
+            ],
+            "matrix": [
+              [
+                28,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                28,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                28,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                28,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                28,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                28,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                28
+              ]
+            ]
+          },
+          "inference_ms_total": 35.68870000890456,
+          "inference_ms_per_sample": 0.18208520412706408,
+          "n_samples": 196
+        },
+        "val": {
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "healthy_false_positive_rate": 0.0,
+          "healthy_false_positives": 0,
+          "healthy_total": 6,
+          "per_class": {
+            "healthy": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "link_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "router_unavailable": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "packet_loss": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "high_latency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "dns_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "congestion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "healthy",
+              "link_failure",
+              "router_unavailable",
+              "packet_loss",
+              "high_latency",
+              "dns_failure",
+              "congestion"
+            ],
+            "matrix": [
+              [
+                6,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            ]
+          },
+          "inference_ms_total": 5.527400004211813,
+          "inference_ms_per_sample": 0.13160476200504317,
+          "n_samples": 42
+        },
+        "test": {
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "healthy_false_positive_rate": 0.0,
+          "healthy_false_positives": 0,
+          "healthy_total": 6,
+          "per_class": {
+            "healthy": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "link_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "router_unavailable": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "packet_loss": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "high_latency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "dns_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "congestion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "healthy",
+              "link_failure",
+              "router_unavailable",
+              "packet_loss",
+              "high_latency",
+              "dns_failure",
+              "congestion"
+            ],
+            "matrix": [
+              [
+                6,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            ]
+          },
+          "inference_ms_total": 8.51770001463592,
+          "inference_ms_per_sample": 0.20280238130085526,
+          "n_samples": 42
+        }
+      },
+      "calibrated": false
+    },
+    "random_forest_multimodal": {
+      "name": "random_forest_multimodal",
+      "task": "supervised_fault_classification",
+      "feature_mode": "numeric_plus_log_text",
+      "features": [
+        "link_down_count",
+        "neighbor_loss_count",
+        "packet_loss_pct",
+        "latency_ms_p95",
+        "jitter_ms",
+        "queue_depth_pct",
+        "dns_failure_rate",
+        "retransmit_rate",
+        "interface_error_rate",
+        "route_change_count",
+        "timeout_count",
+        "availability_pct",
+        "log_text"
+      ],
+      "metrics": {
+        "train": {
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "healthy_false_positive_rate": 0.0,
+          "healthy_false_positives": 0,
+          "healthy_total": 28,
+          "per_class": {
+            "healthy": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "link_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "router_unavailable": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "packet_loss": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "high_latency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "dns_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "congestion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "healthy",
+              "link_failure",
+              "router_unavailable",
+              "packet_loss",
+              "high_latency",
+              "dns_failure",
+              "congestion"
+            ],
+            "matrix": [
+              [
+                28,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                28,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                28,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                28,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                28,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                28,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                28
+              ]
+            ]
+          },
+          "inference_ms_total": 137.156100012362,
+          "inference_ms_per_sample": 0.6997760204712347,
+          "n_samples": 196
+        },
+        "val": {
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "healthy_false_positive_rate": 0.0,
+          "healthy_false_positives": 0,
+          "healthy_total": 6,
+          "per_class": {
+            "healthy": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "link_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "router_unavailable": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "packet_loss": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "high_latency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "dns_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "congestion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "healthy",
+              "link_failure",
+              "router_unavailable",
+              "packet_loss",
+              "high_latency",
+              "dns_failure",
+              "congestion"
+            ],
+            "matrix": [
+              [
+                6,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            ]
+          },
+          "inference_ms_total": 159.97840001364239,
+          "inference_ms_per_sample": 3.8090095241343427,
+          "n_samples": 42
+        },
+        "test": {
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "healthy_false_positive_rate": 0.0,
+          "healthy_false_positives": 0,
+          "healthy_total": 6,
+          "per_class": {
+            "healthy": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "link_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "router_unavailable": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "packet_loss": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "high_latency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "dns_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "congestion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "healthy",
+              "link_failure",
+              "router_unavailable",
+              "packet_loss",
+              "high_latency",
+              "dns_failure",
+              "congestion"
+            ],
+            "matrix": [
+              [
+                6,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            ]
+          },
+          "inference_ms_total": 86.34759997949004,
+          "inference_ms_per_sample": 2.0558952376069057,
+          "n_samples": 42
+        }
+      },
+      "calibrated": false
+    },
+    "xgboost_multimodal": {
+      "name": "xgboost_multimodal",
+      "task": "supervised_fault_classification",
+      "feature_mode": "numeric_plus_log_text",
+      "features": [
+        "link_down_count",
+        "neighbor_loss_count",
+        "packet_loss_pct",
+        "latency_ms_p95",
+        "jitter_ms",
+        "queue_depth_pct",
+        "dns_failure_rate",
+        "retransmit_rate",
+        "interface_error_rate",
+        "route_change_count",
+        "timeout_count",
+        "availability_pct",
+        "log_text"
+      ],
+      "metrics": {
+        "train": {
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "healthy_false_positive_rate": 0.0,
+          "healthy_false_positives": 0,
+          "healthy_total": 28,
+          "per_class": {
+            "healthy": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "link_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "router_unavailable": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "packet_loss": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "high_latency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "dns_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            },
+            "congestion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 28
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "healthy",
+              "link_failure",
+              "router_unavailable",
+              "packet_loss",
+              "high_latency",
+              "dns_failure",
+              "congestion"
+            ],
+            "matrix": [
+              [
+                28,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                28,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                28,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                28,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                28,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                28,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                28
+              ]
+            ]
+          },
+          "inference_ms_total": 28.027999971527606,
+          "inference_ms_per_sample": 0.1429999998547327,
+          "n_samples": 196
+        },
+        "val": {
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "healthy_false_positive_rate": 0.0,
+          "healthy_false_positives": 0,
+          "healthy_total": 6,
+          "per_class": {
+            "healthy": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "link_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "router_unavailable": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "packet_loss": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "high_latency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "dns_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "congestion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "healthy",
+              "link_failure",
+              "router_unavailable",
+              "packet_loss",
+              "high_latency",
+              "dns_failure",
+              "congestion"
+            ],
+            "matrix": [
+              [
+                6,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            ]
+          },
+          "inference_ms_total": 15.789900004165247,
+          "inference_ms_per_sample": 0.37595000009917257,
+          "n_samples": 42
+        },
+        "test": {
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "healthy_false_positive_rate": 0.0,
+          "healthy_false_positives": 0,
+          "healthy_total": 6,
+          "per_class": {
+            "healthy": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "link_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "router_unavailable": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "packet_loss": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "high_latency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "dns_failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "congestion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "healthy",
+              "link_failure",
+              "router_unavailable",
+              "packet_loss",
+              "high_latency",
+              "dns_failure",
+              "congestion"
+            ],
+            "matrix": [
+              [
+                6,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            ]
+          },
+          "inference_ms_total": 14.806499995756894,
+          "inference_ms_per_sample": 0.352535714184688,
+          "n_samples": 42
+        }
+      },
+      "calibrated": false
+    },
+    "isolation_forest_anomaly": {
+      "name": "isolation_forest_anomaly",
+      "task": "unsupervised_anomaly_detection",
+      "features": [
+        "link_down_count",
+        "neighbor_loss_count",
+        "packet_loss_pct",
+        "latency_ms_p95",
+        "jitter_ms",
+        "queue_depth_pct",
+        "dns_failure_rate",
+        "retransmit_rate",
+        "interface_error_rate",
+        "route_change_count",
+        "timeout_count",
+        "availability_pct"
+      ],
+      "threshold": 2.7755575615628914e-17,
+      "metrics": {
+        "train": {
+          "n_samples": 196,
+          "threshold": 2.7755575615628914e-17,
+          "anomaly_rate_total": 0.05102040816326531,
+          "anomaly_rate_healthy": 0.0,
+          "anomaly_rate_fault": 0.05952380952380952,
+          "score_mean": -0.08902913634588937,
+          "score_p95": 2.7755575615628914e-17
+        },
+        "val": {
+          "n_samples": 42,
+          "threshold": 2.7755575615628914e-17,
+          "anomaly_rate_total": 0.07142857142857142,
+          "anomaly_rate_healthy": 0.0,
+          "anomaly_rate_fault": 0.08333333333333333,
+          "score_mean": -0.08498184216336979,
+          "score_p95": 0.006839430038671156
+        },
+        "test": {
+          "n_samples": 42,
+          "threshold": 2.7755575615628914e-17,
+          "anomaly_rate_total": 0.14285714285714285,
+          "anomaly_rate_healthy": 0.0,
+          "anomaly_rate_fault": 0.16666666666666666,
+          "score_mean": -0.07879369113658659,
+          "score_p95": 0.02493743642053805
+        }
+      },
+      "notes": [
+        "Unsupervised anomaly baseline on numeric telemetry only.",
+        "Threshold set to 95th percentile of train anomaly scores (higher = more anomalous).",
+        "Not a root-cause classifier; used as supporting signal."
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.13.1",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "selected_default_model": "logs_only",
+  "comparison_note": "Logs-only baseline was the best or tied-best model on this simulated dataset; no complex model gain was demonstrated."
+}

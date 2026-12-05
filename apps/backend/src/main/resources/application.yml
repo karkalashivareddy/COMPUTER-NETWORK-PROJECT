@@ -1,0 +1,65 @@
+server:
+  port: 8080
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: netsentinel-backend
+  threads:
+    virtual:
+      enabled: true
+  neo4j:
+    uri: ${NEO4J_URI:bolt://localhost:7687}
+    authentication:
+      username: ${NEO4J_USERNAME:neo4j}
+      password: ${NEO4J_PASSWORD:netsentinel-dev-only}
+    connection-timeout: 5s
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+netsentinel:
+  properties:
+    clickhouse-url: ${CLICKHOUSE_URL:jdbc:clickhouse://localhost:18123/netsentinel}
+    clickhouse-username: ${CLICKHOUSE_USERNAME:netsentinel}
+    clickhouse-password: ${CLICKHOUSE_PASSWORD:netsentinel-dev-only}
+    ml-service-url: ${ML_SERVICE_URL:http://localhost:18000}
+    dev-seed: ${NETSENTINEL_DEV_SEED:false}
+    bootstrap-admin-password: ${NETSENTINEL_BOOTSTRAP_ADMIN_PASSWORD:}
+    public-origin: ${NETSENTINEL_PUBLIC_ORIGIN:http://localhost:15180}
+    lab-control-enabled: ${NETSENTINEL_LAB_CONTROL_ENABLED:false}
+    session-timeout: 8h
+    ingestion-max-batch: 500
+    query-max-rows: 1000
+    retention-days: 90
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  pattern:
+    console: "%d{ISO8601} %-5level [%X{correlationId:-}] %logger{36} - %msg%n"
+  level:
+    ai.netsentinel: INFO
+    org.neo4j.driver: WARN

@@ -1,0 +1,4 @@
+﻿# Generated simulated datasets (large/rebuildable). Keep manifests.
+datasets/samples/generated/
+*.pcap
+*.pcapng

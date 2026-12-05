@@ -1,0 +1,136 @@
+# NetSentinel AI lab topology
+#
+# Declared topology: 5 FRR routers + 5 Linux hosts.
+# The Neo4j seed in apps/backend (GraphInitializer) mirrors this file. If you
+# change addressing or links here, update the seed and docs together.
+#
+# Requires: Linux or WSL2 host with Docker + Containerlab.
+#   sudo containerlab deploy -t network-lab/topologies/netsentinel-lab.clab.yml
+#
+# Image pull needs egress to Docker Hub on first deploy. Nothing here reaches
+# the public internet at runtime: management is on an isolated bridge and the
+# data plane uses only RFC1918 addressing.
+name: netsentinel-lab
+
+mgmt:
+  network: netsentinel-mgmt
+  ipv4-subnet: 172.31.255.0/24
+  mtu: 1500
+
+topology:
+  nodes:
+    edge-r1:
+      kind: linux
+      image: frrouting/frr:v9.1.0
+      sysctls:
+        net.ipv4.ip_forward: 1
+      binds:
+        - ../configurations/daemons:/etc/frr/daemons:ro
+        - ../configurations/edge-r1.conf:/etc/frr/frr.conf:ro
+
+    core-r1:
+      kind: linux
+      image: frrouting/frr:v9.1.0
+      sysctls:
+        net.ipv4.ip_forward: 1
+      binds:
+        - ../configurations/daemons:/etc/frr/daemons:ro
+        - ../configurations/core-r1.conf:/etc/frr/frr.conf:ro
+
+    core-r2:
+      kind: linux
+      image: frrouting/frr:v9.1.0
+      sysctls:
+        net.ipv4.ip_forward: 1
+      binds:
+        - ../configurations/daemons:/etc/frr/daemons:ro
+        - ../configurations/core-r2.conf:/etc/frr/frr.conf:ro
+
+    access-r1:
+      kind: linux
+      image: frrouting/frr:v9.1.0
+      sysctls:
+        net.ipv4.ip_forward: 1
+      binds:
+        - ../configurations/daemons:/etc/frr/daemons:ro
+        - ../configurations/access-r1.conf:/etc/frr/frr.conf:ro
+
+    access-r2:
+      kind: linux
+      image: frrouting/frr:v9.1.0
+      sysctls:
+        net.ipv4.ip_forward: 1
+      binds:
+        - ../configurations/daemons:/etc/frr/daemons:ro
+        - ../configurations/access-r2.conf:/etc/frr/frr.conf:ro
+
+    dns-srv:
+      kind: linux
+      image: python:3.12-alpine
+      binds:
+        - ../configurations/hosts/dns_server.py:/opt/lab/dns_server.py:ro
+      exec:
+        - ip addr add 10.10.20.10/24 dev eth1
+        - ip link set eth1 up
+        - ip route add default via 10.10.20.1
+        - python3 /opt/lab/dns_server.py >/var/log/lab-dns.log 2>&1 &
+
+    web-srv:
+      kind: linux
+      image: python:3.12-alpine
+      binds:
+        - ../configurations/hosts/keepalive.py:/opt/lab/keepalive.py:ro
+        - ../configurations/web:/opt/lab/web:ro
+      exec:
+        - ip addr add 10.10.20.20/24 dev eth1
+        - ip link set eth1 up
+        - ip route add default via 10.10.20.2
+        - cd /opt/lab/web && python3 -m http.server 80 >/var/log/lab-http.log 2>&1 &
+
+    client-1:
+      kind: linux
+      image: python:3.12-alpine
+      binds:
+        - ../configurations/hosts/keepalive.py:/opt/lab/keepalive.py:ro
+        - ../configurations/hosts/probe.py:/opt/lab/probe.py:ro
+      exec:
+        - ip addr add 10.10.30.11/24 dev eth1
+        - ip link set eth1 up
+        - ip route add default via 10.10.30.1
+        - python3 /opt/lab/keepalive.py >/var/log/lab-keepalive.log 2>&1 &
+
+    client-2:
+      kind: linux
+      image: python:3.12-alpine
+      binds:
+        - ../configurations/hosts/keepalive.py:/opt/lab/keepalive.py:ro
+        - ../configurations/hosts/probe.py:/opt/lab/probe.py:ro
+      exec:
+        - ip addr add 10.10.30.12/24 dev eth1
+        - ip link set eth1 up
+        - ip route add default via 10.10.30.2
+        - python3 /opt/lab/keepalive.py >/var/log/lab-keepalive.log 2>&1 &
+
+    traffic-gen:
+      kind: linux
+      image: python:3.12-alpine
+      binds:
+        - ../configurations/hosts/traffic.py:/opt/lab/traffic.py:ro
+        - ../configurations/hosts/probe.py:/opt/lab/probe.py:ro
+      exec:
+        - ip addr add 10.10.30.50/24 dev eth1
+        - ip link set eth1 up
+        - ip route add default via 10.10.30.3
+        - python3 /opt/lab/traffic.py >/var/log/lab-traffic.log 2>&1 &
+
+  links:
+    - endpoints: ["edge-r1:eth1", "core-r1:eth1"]
+    - endpoints: ["edge-r1:eth2", "core-r2:eth1"]
+    - endpoints: ["core-r1:eth2", "access-r1:eth1"]
+    - endpoints: ["core-r2:eth2", "access-r2:eth1"]
+    - endpoints: ["core-r1:eth3", "core-r2:eth3"]
+    - endpoints: ["access-r1:eth2", "dns-srv:eth1"]
+    - endpoints: ["access-r1:eth3", "web-srv:eth1"]
+    - endpoints: ["access-r2:eth2", "client-1:eth1"]
+    - endpoints: ["access-r2:eth3", "client-2:eth1"]
+    - endpoints: ["access-r2:eth4", "traffic-gen:eth1"]

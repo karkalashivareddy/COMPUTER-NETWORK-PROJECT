@@ -1,0 +1,9 @@
+spring:
+  neo4j:
+    uri: ${NEO4J_URI:bolt://localhost:7687}
+logging:
+  level:
+    ai.netsentinel: DEBUG
+netsentinel:
+  properties:
+    dev-seed: ${NETSENTINEL_DEV_SEED:true}

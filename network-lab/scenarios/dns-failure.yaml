@@ -1,0 +1,21 @@
+id: dns-failure
+fault_class: dns_failure
+mode: LIVE
+summary: Stop the lab DNS responder. Name resolution fails while IP reachability survives.
+target:
+  container: clab-netsentinel-lab-dns-srv
+  process: dns_server.py
+inject:
+  command: pkill -f dns_server.py
+expected_evidence:
+  telemetry:
+    - DNS probes from traffic-gen time out
+    - web.netsentinel.lab fails to resolve
+    - direct IP reachability to 10.10.20.20 still works
+  classification: dns_failure
+  root_cause_device: dns-srv
+recovery:
+  command: python3 /opt/lab/dns_server.py >/var/log/lab-dns.log 2>&1 &
+  verification:
+    - web.netsentinel.lab resolves to 10.10.20.20
+max_duration_seconds: 120

@@ -1,0 +1,22 @@
+id: link-failure-access-r2
+fault_class: link_failure
+mode: LIVE
+summary: Bring down the access-r2 uplink. Branch clients and traffic-gen lose reachability.
+target:
+  container: clab-netsentinel-lab-access-r2
+  interface: eth1
+inject:
+  command: ip link set eth1 down
+expected_evidence:
+  telemetry:
+    - device access-r2 reports interface eth1 down
+    - client-1/client-2 probes to 10.10.20.20 fail
+    - core-r2 OSPF neighbour for access-r2 drops
+  classification: link_failure
+  root_cause_device: access-r2
+recovery:
+  command: ip link set eth1 up
+  verification:
+    - client-1 can reach 10.10.20.20:80
+    - client-1 can resolve web.netsentinel.lab
+max_duration_seconds: 120

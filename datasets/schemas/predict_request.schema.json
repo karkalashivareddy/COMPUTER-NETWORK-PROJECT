@@ -1,0 +1,15 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NetSentinel PredictRequest",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "episode_id": {"type": ["string", "null"]},
+    "features": {"type": "object", "additionalProperties": {"type": ["number", "integer", "boolean"]}},
+    "log_messages": {"type": "array", "items": {"type": "string"}},
+    "topology_context": {"type": "object"},
+    "recent_events": {"type": "array", "items": {"type": "string"}},
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": false
+}

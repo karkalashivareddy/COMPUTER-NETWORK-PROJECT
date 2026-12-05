@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "mode": "SIMULATED_OFFLINE",
+  "generated_at": "2026-12-05T06:13:38.962568+00:00",
+  "generator": "ml/preprocessing/generate_dataset.py",
+  "description": "Simulated episode-level network telemetry/log templates for supervised fault classification. No real network captures.",
+  "label_isolation": "Ground-truth labels are stored only in dataset files for offline training/evaluation; they are excluded from model feature inputs.",
+  "split_strategy": "Deterministic per-class index split: 70% train, 15% val, 15% test. No overlapping episodes/windows.",
+  "episodes_per_class": 40,
+  "total_episodes": 280,
+  "classes": [
+    "healthy",
+    "link_failure",
+    "router_unavailable",
+    "packet_loss",
+    "high_latency",
+    "dns_failure",
+    "congestion"
+  ],
+  "files": [
+    {
+      "path": "datasets/samples/generated/episodes.csv",
+      "sha256": "bf3a5a5263425c4173e3c3a2ec77853595e2c43d67f995ed3176731f6c30eddc",
+      "bytes": 89801
+    },
+    {
+      "path": "datasets/samples/generated/episodes.jsonl",
+      "sha256": "ebc5208d4d2e8e88098c3ddeabf99ca6640851a7fd0efce8de14ff9e21415979",
+      "bytes": 178320
+    }
+  ],
+  "class_counts": {
+    "healthy": 40,
+    "link_failure": 40,
+    "router_unavailable": 40,
+    "packet_loss": 40,
+    "high_latency": 40,
+    "dns_failure": 40,
+    "congestion": 40
+  },
+  "split_counts": {
+    "train": 196,
+    "val": 42,
+    "test": 42
+  }
+}

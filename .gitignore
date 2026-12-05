@@ -1,0 +1,61 @@
+# NetSentinel AI — secrets and local state
+.env
+.env.local
+*.local
+*.log
+*.pid
+
+# Java / Maven
+**/target/
+*.class
+.mvn/timing.properties
+
+# Node / frontend
+**/node_modules/
+**/dist/
+**/.vite/
+**/coverage/
+**/playwright-report/
+**/test-results/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Python
+**/.venv/
+**/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Model and dataset artifacts (large/derived)
+apps/ml-service/artifacts/*.joblib
+apps/ml-service/artifacts/*.pkl
+datasets/samples/generated/
+datasets/private/
+*.pcap
+*.pcapng
+
+# Docker / infrastructure state
+infrastructure/volumes/
+*.dump
+backups/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Generated reports
+reports/generated/
+benchmarks/results/*.json
+!benchmarks/results/README.md
+!benchmarks/results/baseline.json
+
+# Local tooling
+.tools/

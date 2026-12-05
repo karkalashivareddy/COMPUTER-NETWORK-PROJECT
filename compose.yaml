@@ -1,0 +1,147 @@
+name: netsentinel
+
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    profiles: ["core", "dev", "monitoring"]
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:-netsentinel-dev-only}"
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1g
+      NEO4J_server_memory_pagecache_size: 512m
+      NEO4J_dbms_security_procedures_unrestricted: apoc.*
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - ./infrastructure/neo4j/backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#*/}\" 'RETURN 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+    networks: [netsentinel_core]
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    profiles: ["core", "dev", "monitoring"]
+    restart: unless-stopped
+    environment:
+      CLICKHOUSE_DB: netsentinel
+      CLICKHOUSE_USER: netsentinel
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-netsentinel-dev-only}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    ports:
+      - "127.0.0.1:18123:8123"
+      - "127.0.0.1:19000:9000"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - clickhouse_logs:/var/log/clickhouse-server
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --user netsentinel --password \"$${CLICKHOUSE_PASSWORD}\" --query 'SELECT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+    networks: [netsentinel_core]
+
+  ml-service:
+    build:
+      context: ./apps/ml-service
+      dockerfile: Dockerfile
+    profiles: ["core", "dev", "monitoring"]
+    restart: unless-stopped
+    environment:
+      ML_ALLOW_TRAINING: "false"
+      ML_MODEL_DIR: /app/artifacts
+      ML_LOG_LEVEL: INFO
+    ports:
+      - "127.0.0.1:18000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks: [netsentinel_core]
+
+  backend:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+    profiles: ["core", "dev", "monitoring"]
+    restart: unless-stopped
+    depends_on:
+      neo4j: { condition: service_healthy }
+      clickhouse: { condition: service_healthy }
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USERNAME: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-netsentinel-dev-only}
+      CLICKHOUSE_URL: jdbc:clickhouse://clickhouse:8123/netsentinel
+      CLICKHOUSE_USERNAME: netsentinel
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-netsentinel-dev-only}
+      ML_SERVICE_URL: http://ml-service:8000
+      NETSENTINEL_DEV_SEED: ${NETSENTINEL_DEV_SEED:-true}
+      NETSENTINEL_BOOTSTRAP_ADMIN_PASSWORD: ${NETSENTINEL_BOOTSTRAP_ADMIN_PASSWORD:-NetSentinel!2026}
+      NETSENTINEL_PUBLIC_ORIGIN: ${NETSENTINEL_PUBLIC_ORIGIN:-http://localhost:15180}
+      NETSENTINEL_LAB_CONTROL_ENABLED: ${NETSENTINEL_LAB_CONTROL_ENABLED:-false}
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info,metrics
+    ports:
+      - "127.0.0.1:18088:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/actuator/health/readiness >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 45s
+    networks: [netsentinel_core]
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    profiles: ["core", "dev", "monitoring"]
+    restart: unless-stopped
+    depends_on:
+      backend: { condition: service_healthy }
+    ports:
+      - "15180:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    networks: [netsentinel_core]
+
+  prometheus:
+    image: prom/prometheus:v3.7.3
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d
+    ports:
+      - "127.0.0.1:19090:9090"
+    volumes:
+      - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    networks: [netsentinel_core]
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
+  clickhouse_data:
+  clickhouse_logs:
+  prometheus_data:
+
+networks:
+  netsentinel_core:
+    name: netsentinel_core

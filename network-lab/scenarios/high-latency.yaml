@@ -1,0 +1,22 @@
+id: high-latency-core-r2
+fault_class: high_latency
+mode: LIVE
+summary: Add 180ms +/- 30ms delay on core-r2 eth2. Client paths slow without failing.
+target:
+  container: clab-netsentinel-lab-core-r2
+  interface: eth2
+inject:
+  command: tc qdisc replace dev eth2 root netem delay 180ms 30ms
+expected_evidence:
+  telemetry:
+    - latency_ms_p95 rises by roughly 180ms for client paths
+    - jitter_ms rises
+    - no packet loss expected
+  classification: high_latency
+  root_cause_device: core-r2
+recovery:
+  command: tc qdisc del dev eth2 root
+  verification:
+    - latency returns to baseline
+    - web-srv reachable
+max_duration_seconds: 180
