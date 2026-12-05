@@ -4,7 +4,7 @@ import java.time.Duration;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-@ConfigurationProperties(prefix = "netsentinel.properties")
+@ConfigurationProperties(prefix = "netsentinel")
 public record AppProperties(
         String clickhouseUrl,
         String clickhouseUsername,
