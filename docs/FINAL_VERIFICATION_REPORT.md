@@ -3,7 +3,7 @@
 **Date:** 2026-12-12
 **Baseline:** `163b8e68380536585e2e2a66244750c20563769a`
 **Branch:** `codex/release-execution`
-**Working tree:** reviewed for direct fast-forward push; ignored local `.env` is excluded
+**Working tree:** clean after direct push; ignored local `.env` is excluded
 **Verdict:** `PARTIAL / NOT_RELEASE_READY`
 **Current-source runtime:** http://localhost:25180/login (isolated Compose project `netsentinel-rc-20261212`; loopback-only ports; separate volumes). Web `/login`, CSRF, authenticated API login/session, Neo4j topology, ClickHouse replay persistence, ML readiness/inference, and backend restart persistence passed the isolated smoke journey. Login was verified through the API; the owner-reported browser form attempt remains unresolved pending a confirmed paste of the 64-character local password value.
 

@@ -1,10 +1,10 @@
 {
     "audit_date":  "2026-12-12",
     "baseline_commit":  "163b8e68380536585e2e2a66244750c20563769a",
-    "current_commit":  "163b8e68380536585e2e2a66244750c20563769a (release changes staged; commit and direct push pending)",
+    "current_commit":  "1d592ba7b623e856eb9746473002a555a38aebe0 (release implementation commit pushed to origin/main; status-record update follows)",
     "branch":  "codex/release-execution",
-    "committed":  false,
-    "pushed":  false,
+    "committed":  true,
+    "pushed":  true,
     "deployed":  false,
     "release_verdict":  "PARTIAL / NOT_RELEASE_READY",
     "tracked_path_count":  200,
@@ -1888,7 +1888,7 @@
                   {
                       "id":  "G12",
                       "status":  "PARTIAL",
-                      "reason":  "Reviewed staged diff, current test reports and evidence documented. Direct push is authorized and pending; fresh-clone evidence is absent."
+                      "reason":  "Release implementation commit was pushed directly to origin/main with no PR or force push; remote SHA verified. Fresh-clone evidence is absent."
                   }
               ],
     "environment":  {
@@ -1926,14 +1926,19 @@
                               "base":  "163b8e68380536585e2e2a66244750c20563769a",
                               "branch":  "codex/release-execution",
                               "staged_change_count":  192,
-                              "commit_pending":  true,
-                              "direct_push_pending":  true,
+                              "commit_pending":  false,
+                              "direct_push_pending":  false,
                               "remote_main_last_seen":  "163b8e68380536585e2e2a66244750c20563769a",
                               "live_lab":  "BLOCKED",
                               "recovery":  "BLOCKED",
                               "current_web":  "http://localhost:25180/login",
                               "old_web_port":  "15180 removed",
                               "ignored_local_env_not_staged":  true,
-                              "verdict":  "PARTIAL / NOT_RELEASE_READY"
+                              "verdict":  "PARTIAL / NOT_RELEASE_READY",
+                              "commit":  "1d592ba7b623e856eb9746473002a555a38aebe0",
+                              "direct_push_completed":  true,
+                              "main_verified_sha":  "1d592ba7b623e856eb9746473002a555a38aebe0",
+                              "no_pr":  true,
+                              "working_tree_clean_before_status_update":  true
                           }
 }
