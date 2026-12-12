@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -85,6 +86,7 @@ public class TopologyController {
     }
 
     @GetMapping("/devices/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','OPERATOR','ANALYST')")
     ResponseEntity<Map<String, Object>> device(@PathVariable String id) {
         return topology.device(id).map(device -> ResponseEntity.ok(Map.of(
                 "device", device,
@@ -95,6 +97,7 @@ public class TopologyController {
     }
 
     @GetMapping("/devices/{id}/configurations")
+    @PreAuthorize("hasAnyRole('ADMIN','OPERATOR','ANALYST')")
     List<TopologyDtos.ConfigurationView> configurations(@PathVariable String id) {
         return topology.configurations(id);
     }
@@ -106,11 +109,13 @@ public class TopologyController {
     }
 
     @GetMapping("/configurations/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','OPERATOR','ANALYST')")
     ResponseEntity<TopologyDtos.ConfigurationView> configuration(@PathVariable String id) {
         return topology.configuration(id).map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping("/configurations/{id}/diff")
+    @PreAuthorize("hasAnyRole('ADMIN','OPERATOR','ANALYST')")
     TopologyDtos.ConfigDiff diff(@PathVariable String id, @RequestParam String againstId) {
         return configDiff.diff(id, againstId);
     }

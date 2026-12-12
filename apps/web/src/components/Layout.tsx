@@ -8,21 +8,24 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Monitor,
+  Moon,
   Network,
   Radio,
   Server,
   Settings,
   ShieldAlert,
+  Sun,
   Wrench,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 import { useStream } from "../context/StreamContext";
 import { relativeTime } from "../lib/format";
-import { ModeBadge } from "./ui";
+import { useThemePreference } from "../lib/useThemePreference";
 
 interface NavItem {
   to: string;
@@ -36,7 +39,7 @@ const NAV: { label: string; items: NavItem[] }[] = [
   {
     label: "Observe",
     items: [
-      { to: "/", label: "Overview", icon: LayoutDashboard, end: true },
+      { to: "/overview", label: "Overview", icon: LayoutDashboard, end: true },
       { to: "/topology", label: "Topology", icon: Network },
       { to: "/devices", label: "Devices", icon: Server },
       { to: "/telemetry", label: "Telemetry", icon: Activity },
@@ -66,7 +69,7 @@ const NAV: { label: string; items: NavItem[] }[] = [
 ];
 
 const TITLES: { match: RegExp; title: string; subtitle: string }[] = [
-  { match: /^\/$/, title: "Operations overview", subtitle: "Authoritative health, incidents and telemetry" },
+  { match: /^\/overview$/, title: "Operations overview", subtitle: "Authoritative health, incidents and telemetry" },
   { match: /^\/topology/, title: "Topology", subtitle: "Declared design versus observed state" },
   { match: /^\/devices\/[^/]+/, title: "Device detail", subtitle: "Interfaces, routing, peers and configuration" },
   { match: /^\/devices/, title: "Devices", subtitle: "Inventory from the Neo4j topology graph" },
@@ -87,6 +90,47 @@ export function Layout() {
   const stream = useStream();
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useThemePreference();
+  const navToggle = useRef<HTMLButtonElement>(null);
+  const closeNavigation = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeNavigation.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        if (window.matchMedia("(max-width: 980px)").matches) navToggle.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(
+        document.querySelectorAll<HTMLElement>("#app-sidebar a[href], #app-sidebar button:not(:disabled), #app-sidebar select:not(:disabled)"),
+      ).filter((element) => element.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  function closeMobileNavigation() {
+    setOpen(false);
+    if (open && window.matchMedia("(max-width: 980px)").matches) navToggle.current?.focus();
+  }
 
   const meta = TITLES.find((entry) => entry.match.test(location.pathname)) ?? {
     title: "NetSentinel AI",
@@ -105,8 +149,11 @@ export function Layout() {
             : "Stream idle";
 
   return (
+    <>
+    <a className="skip-link" href="#app-main">Skip to main content</a>
     <div className="shell">
-      <aside className={`sidebar ${open ? "open" : ""}`}>
+      {open && <button className="sidebar-backdrop" type="button" aria-label="Close navigation" onClick={closeMobileNavigation} />}
+      <aside id="app-sidebar" className={`sidebar ${open ? "open" : ""}`} aria-label="Application navigation">
         <div className="brand">
           <div className="brand-mark" />
           <div className="brand-text">
@@ -114,10 +161,12 @@ export function Layout() {
             <span>Network operations</span>
           </div>
           <button
+            ref={closeNavigation}
             className="btn ghost icon"
             style={{ marginLeft: "auto" }}
-            onClick={() => setOpen(false)}
+            onClick={closeMobileNavigation}
             aria-label="Close navigation"
+            tabIndex={open ? 0 : -1}
             type="button"
           >
             <X size={16} />
@@ -137,7 +186,7 @@ export function Layout() {
                     to={item.to}
                     end={item.end}
                     className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
-                    onClick={() => setOpen(false)}
+                    onClick={closeMobileNavigation}
                   >
                     <item.icon size={16} />
                     <span>{item.label}</span>
@@ -169,11 +218,13 @@ export function Layout() {
       <div className="main">
         <header className="topbar">
           <button
+            ref={navToggle}
             className="btn ghost icon"
             onClick={() => setOpen((value) => !value)}
-            aria-label="Toggle navigation"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-expanded={open}
+            aria-controls="app-sidebar"
             type="button"
-            style={{ display: "none" }}
             id="nav-toggle"
           >
             <Menu size={18} />
@@ -183,6 +234,20 @@ export function Layout() {
             <span>{meta.subtitle}</span>
           </div>
           <div className="topbar-actions">
+            <label className="theme-control">
+              <span className="sr-only">Color theme</span>
+              {theme === "dark" ? <Moon size={14} aria-hidden="true" /> : theme === "light" ? <Sun size={14} aria-hidden="true" /> : <Monitor size={14} aria-hidden="true" />}
+              <select
+                className="theme-select"
+                aria-label="Color theme"
+                value={theme}
+                onChange={(event) => setTheme(event.target.value as "light" | "dark" | "system")}
+              >
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="system">System</option>
+              </select>
+            </label>
             <span className="pill" title={streamLabel}>
               <span className={`connection-dot ${stream.state.toLowerCase()}`} />
               {streamLabel}
@@ -192,17 +257,27 @@ export function Layout() {
                 Last event {relativeTime(stream.lastEventAt)}
               </span>
             )}
-            <ModeBadge mode="LIVE" label="Session" />
             <span className="pill" title="Data freshness is shown per record">
               <ChevronRight size={11} />
               {session?.displayName ?? session?.email ?? "Anonymous"}
             </span>
           </div>
         </header>
-        <main className="content">
+        {stream.resyncReason && (
+          <div className="notice warn stream-resync-notice" role="alert">
+            <span>
+              The event stream has a history gap ({stream.resyncReason}). Reload to fetch the latest persisted state.
+            </span>
+            <button className="btn small" type="button" onClick={() => window.location.reload()}>
+              Reload current data
+            </button>
+          </div>
+        )}
+        <main className="content" id="app-main" tabIndex={-1}>
           <Outlet />
         </main>
       </div>
     </div>
+    </>
   );
 }

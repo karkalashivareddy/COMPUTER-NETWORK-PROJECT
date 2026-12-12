@@ -1,9 +1,58 @@
 {
-  "model_version": "20261205T061434Z-sim-v1",
-  "trained_at": "2026-12-05T06:14:34.339009+00:00",
+  "model_version": "simulated-v1-seed-42",
+  "trained_at": "2026-12-11T06:19:16.799754+00:00",
   "dataset_mode": "SIMULATED_OFFLINE",
-  "dataset_manifest": "datasets/manifests/simulated_episodes_v1.json",
+  "dataset_manifest": {
+    "schema_version": "1.0",
+    "mode": "SIMULATED_OFFLINE",
+    "generated_at": "2026-12-11T06:18:25.594346+00:00",
+    "generator": "ml/preprocessing/generate_dataset.py",
+    "description": "Simulated episode-level network telemetry/log templates for supervised fault classification. No real network captures.",
+    "label_isolation": "Ground-truth labels are stored only in dataset files for offline training/evaluation; they are excluded from model feature inputs.",
+    "split_strategy": "Deterministic per-class index split: 70% train, 15% val, 15% test. No overlapping episodes/windows.",
+    "episodes_per_class": 40,
+    "total_episodes": 280,
+    "classes": [
+      "healthy",
+      "link_failure",
+      "router_unavailable",
+      "packet_loss",
+      "high_latency",
+      "dns_failure",
+      "congestion"
+    ],
+    "files": [
+      {
+        "path": "episodes.csv",
+        "sha256": "bf3a5a5263425c4173e3c3a2ec77853595e2c43d67f995ed3176731f6c30eddc",
+        "bytes": 89801
+      },
+      {
+        "path": "episodes.jsonl",
+        "sha256": "ebc5208d4d2e8e88098c3ddeabf99ca6640851a7fd0efce8de14ff9e21415979",
+        "bytes": 178320
+      }
+    ],
+    "class_counts": {
+      "healthy": 40,
+      "link_failure": 40,
+      "router_unavailable": 40,
+      "packet_loss": 40,
+      "high_latency": 40,
+      "dns_failure": 40,
+      "congestion": 40
+    },
+    "split_counts": {
+      "train": 196,
+      "val": 42,
+      "test": 42
+    }
+  },
   "random_state": 42,
+  "evaluation_limitations": [
+    "All splits come from the same SIMULATED_OFFLINE generator and reuse fault-specific log template families and class-conditioned feature ranges.",
+    "This split does not test unseen templates, devices, scenarios, or real-network distributions; reported separation may reflect generator shortcuts."
+  ],
   "feature_schema": {
     "numeric": [
       "link_down_count",
@@ -169,8 +218,8 @@
               ]
             ]
           },
-          "inference_ms_total": 35.68870000890456,
-          "inference_ms_per_sample": 0.18208520412706408,
+          "inference_ms_total": 49.99839997617528,
+          "inference_ms_per_sample": 0.2550938774294657,
           "n_samples": 196
         },
         "val": {
@@ -301,8 +350,8 @@
               ]
             ]
           },
-          "inference_ms_total": 5.527400004211813,
-          "inference_ms_per_sample": 0.13160476200504317,
+          "inference_ms_total": 12.49890000326559,
+          "inference_ms_per_sample": 0.2975928572206093,
           "n_samples": 42
         },
         "test": {
@@ -433,8 +482,8 @@
               ]
             ]
           },
-          "inference_ms_total": 8.51770001463592,
-          "inference_ms_per_sample": 0.20280238130085526,
+          "inference_ms_total": 14.48270000400953,
+          "inference_ms_per_sample": 0.3448261905716555,
           "n_samples": 42
         }
       },
@@ -588,8 +637,8 @@
               ]
             ]
           },
-          "inference_ms_total": 137.156100012362,
-          "inference_ms_per_sample": 0.6997760204712347,
+          "inference_ms_total": 669.6583999728318,
+          "inference_ms_per_sample": 3.4166244896573055,
           "n_samples": 196
         },
         "val": {
@@ -720,8 +769,8 @@
               ]
             ]
           },
-          "inference_ms_total": 159.97840001364239,
-          "inference_ms_per_sample": 3.8090095241343427,
+          "inference_ms_total": 401.8950999889057,
+          "inference_ms_per_sample": 9.568930952116803,
           "n_samples": 42
         },
         "test": {
@@ -852,8 +901,8 @@
               ]
             ]
           },
-          "inference_ms_total": 86.34759997949004,
-          "inference_ms_per_sample": 2.0558952376069057,
+          "inference_ms_total": 262.1361999772489,
+          "inference_ms_per_sample": 6.2413380946964025,
           "n_samples": 42
         }
       },
@@ -1007,8 +1056,8 @@
               ]
             ]
           },
-          "inference_ms_total": 28.027999971527606,
-          "inference_ms_per_sample": 0.1429999998547327,
+          "inference_ms_total": 127.48230001307093,
+          "inference_ms_per_sample": 0.6504198980258721,
           "n_samples": 196
         },
         "val": {
@@ -1139,8 +1188,8 @@
               ]
             ]
           },
-          "inference_ms_total": 15.789900004165247,
-          "inference_ms_per_sample": 0.37595000009917257,
+          "inference_ms_total": 60.61679997947067,
+          "inference_ms_per_sample": 1.4432571423683493,
           "n_samples": 42
         },
         "test": {
@@ -1271,8 +1320,8 @@
               ]
             ]
           },
-          "inference_ms_total": 14.806499995756894,
-          "inference_ms_per_sample": 0.352535714184688,
+          "inference_ms_total": 43.6422000057064,
+          "inference_ms_per_sample": 1.0391000001358666,
           "n_samples": 42
         }
       },
@@ -1337,5 +1386,5 @@
     "platform": "Windows-11-10.0.26300-SP0"
   },
   "selected_default_model": "logs_only",
-  "comparison_note": "Logs-only baseline was the best or tied-best model on this simulated dataset; no complex model gain was demonstrated."
+  "comparison_note": "Logs-only was best or tied-best on validation; model selection used validation only. Test results are reported separately and were not used to select the default."
 }

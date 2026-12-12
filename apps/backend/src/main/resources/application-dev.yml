@@ -5,5 +5,10 @@ logging:
   level:
     ai.netsentinel: DEBUG
 netsentinel:
-  properties:
-    dev-seed: ${NETSENTINEL_DEV_SEED:true}
+  dev-seed: ${NETSENTINEL_DEV_SEED:true}
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

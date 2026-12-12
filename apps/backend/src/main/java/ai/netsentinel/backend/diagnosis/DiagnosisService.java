@@ -61,7 +61,7 @@ public class DiagnosisService {
         int window = request.window();
         Instant since = Instant.now().minus(window, ChronoUnit.MINUTES);
         List<Map<String, Object>> events = telemetry.searchEvents(new TelemetryRepository.EventFilters(
-                request.deviceId(), null, null, null, null, since, null, null, 500, null, request.experimentId()));
+                request.deviceId(), null, null, null, null, since, null, null, 500, null, request.experimentId(), 0));
         List<Map<String, Object>> metrics = telemetry.metricSummary(window);
 
         String mode = modeOf(events, metrics);

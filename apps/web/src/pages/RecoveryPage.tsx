@@ -25,7 +25,7 @@ export function RecoveryPage() {
   const [params] = useSearchParams();
   const [proposing, setProposing] = useState(false);
   const [presetIncident, setPresetIncident] = useState(params.get("incident") ?? "");
-  const [actionType, setActionType] = useState("INTERFACE_RESTORE");
+  const [actionType, setActionType] = useState("");
   const [targetDeviceId, setTargetDeviceId] = useState("");
   const [interfaceName, setInterfaceName] = useState("");
   const [configurationId, setConfigurationId] = useState("");
@@ -40,6 +40,8 @@ export function RecoveryPage() {
   const timeline = useAsync(() => api.recovery.timeline(80), []);
   const incidents = useAsync(() => api.incidents.list({ size: 100 }), []);
   const devices = useAsync(() => api.devices.options(), []);
+  const allowedActions = actions.data?.allowedActions ?? [];
+  const selectedActionType = allowedActions.includes(actionType) ? actionType : (allowedActions[0] ?? "");
 
   async function refreshAll() {
     timeline.reload();
@@ -58,6 +60,10 @@ export function RecoveryPage() {
 
   async function propose(event: React.FormEvent) {
     event.preventDefault();
+    if (!selectedActionType) {
+      setFormError("The server has not approved any recovery actions for this environment.");
+      return;
+    }
     if (!presetIncident) {
       setFormError("Select the incident this action addresses.");
       return;
@@ -65,12 +71,12 @@ export function RecoveryPage() {
     setBusy(true);
     setFormError(null);
     const parameters: Record<string, unknown> = {};
-    if (actionType === "INTERFACE_RESTORE") parameters.interfaceName = interfaceName;
-    if (actionType === "CONFIG_ROLLBACK") parameters.configurationId = configurationId;
-    if (actionType === "SERVICE_RESTART") parameters.serviceId = serviceId;
+    if (selectedActionType === "INTERFACE_RESTORE") parameters.interfaceName = interfaceName;
+    if (selectedActionType === "CONFIG_ROLLBACK") parameters.configurationId = configurationId;
+    if (selectedActionType === "SERVICE_RESTART") parameters.serviceId = serviceId;
     try {
       const view = await api.recovery.propose(presetIncident, {
-        actionType,
+        actionType: selectedActionType,
         targetDeviceId: targetDeviceId || undefined,
         parameters,
         rationale,
@@ -126,7 +132,13 @@ export function RecoveryPage() {
               <RefreshCw size={14} /> Refresh
             </button>
             {canPropose && (
-              <button className="btn primary" onClick={() => setProposing(true)} type="button">
+              <button
+                className="btn primary"
+                onClick={() => setProposing(true)}
+                type="button"
+                disabled={actions.loading || Boolean(actions.error) || allowedActions.length === 0}
+                title={actions.error ? "Recovery actions could not be loaded." : allowedActions.length === 0 ? "The server has not approved any recovery actions." : undefined}
+              >
                 <Plus size={14} /> Propose action
               </button>
             )}
@@ -135,7 +147,11 @@ export function RecoveryPage() {
       />
 
       <div className="grid grid-4">
-        <StatCard label="Allowlisted actions" value={actions.data?.allowedActions.length ?? "—"} foot="No free-form commands" />
+        <StatCard
+          label="Allowlisted actions"
+          value={actions.error ? "Unavailable" : actions.loading && !actions.data ? "—" : allowedActions.length}
+          foot="Server-approved scope"
+        />
         <StatCard label="Actions recorded" value={timeline.data?.length ?? "—"} foot="Neo4j RecoveryAction nodes" tone="blue" />
         <StatCard
           label="Awaiting approval"
@@ -151,10 +167,21 @@ export function RecoveryPage() {
         />
       </div>
 
-      <Notice tone="warn" title="Execution honesty">
-        This build has no live lab control adapter. Executing an approved action is refused and the action is marked
-        FAILED — the console never reports a simulated success as a real recovery.
-      </Notice>
+      {actions.error ? (
+        <Notice tone="bad" title="Recovery actions unavailable">
+          <span>{actions.error.message}</span>{" "}
+          <button className="btn small" onClick={actions.reload} type="button">Retry</button>
+        </Notice>
+      ) : actions.data && allowedActions.length === 0 ? (
+        <Notice tone="warn" title="No recovery actions are enabled">
+          {actions.data.semantics || "The server has not approved any recovery actions for this environment."}
+        </Notice>
+      ) : (
+        <Notice tone="warn" title="Execution honesty">
+          This build has no live lab control adapter. Executing an approved action is refused and the action is marked
+          FAILED — the console never reports a simulated success as a real recovery.
+        </Notice>
+      )}
 
       <div className="grid grid-2" style={{ gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr)" }}>
         <Card
@@ -331,7 +358,7 @@ export function RecoveryPage() {
               <button className="btn" onClick={() => setProposing(false)} type="button">
                 Cancel
               </button>
-              <button className="btn primary" form="propose-recovery" type="submit" disabled={busy}>
+              <button className="btn primary" form="propose-recovery" type="submit" disabled={busy || !selectedActionType}>
                 {busy ? <span className="spinner" /> : <Wrench size={14} />} Propose
               </button>
             </>
@@ -359,14 +386,15 @@ export function RecoveryPage() {
             </Field>
             <div className="grid grid-2">
               <Field label="Action type">
-                <select className="select" value={actionType} onChange={(event) => setActionType(event.target.value)}>
-                  {(actions.data?.allowedActions ?? [
-                    "INTERFACE_RESTORE",
-                    "CONFIG_ROLLBACK",
-                    "BGP_SESSION_RESET",
-                    "OSPF_PROCESS_RESTART",
-                    "SERVICE_RESTART",
-                  ]).map((action) => (
+                <select
+                  className="select"
+                  value={selectedActionType}
+                  disabled={allowedActions.length === 0}
+                  required
+                  onChange={(event) => setActionType(event.target.value)}
+                >
+                  {allowedActions.length === 0 ? <option value="">No server-approved actions</option> : null}
+                  {allowedActions.map((action) => (
                     <option key={action} value={action}>
                       {action}
                     </option>
@@ -388,12 +416,12 @@ export function RecoveryPage() {
                 </select>
               </Field>
             </div>
-            {actionType === "INTERFACE_RESTORE" && (
+            {selectedActionType === "INTERFACE_RESTORE" && (
               <Field label="Interface name" hint="Must match an existing interface, e.g. eth1">
                 <input className="input" value={interfaceName} onChange={(e) => setInterfaceName(e.target.value)} required />
               </Field>
             )}
-            {actionType === "CONFIG_ROLLBACK" && (
+            {selectedActionType === "CONFIG_ROLLBACK" && (
               <Field label="Configuration snapshot ID" hint="Use a stored, redacted snapshot ID">
                 <input
                   className="input"
@@ -403,7 +431,7 @@ export function RecoveryPage() {
                 />
               </Field>
             )}
-            {actionType === "SERVICE_RESTART" && (
+            {selectedActionType === "SERVICE_RESTART" && (
               <Field label="Service ID" hint="Declared service identifier">
                 <input className="input" value={serviceId} onChange={(e) => setServiceId(e.target.value)} required />
               </Field>

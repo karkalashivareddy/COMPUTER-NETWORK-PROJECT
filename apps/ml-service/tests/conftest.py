@@ -1,6 +1,7 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 import pandas as pd
@@ -23,10 +24,12 @@ def dataset_path() -> Path:
 
 
 @pytest.fixture(scope="session")
-def df(dataset_path: Path) -> pd.DataFrame:
-    if not dataset_path.exists():
-        pytest.skip("Generated dataset not found; run generator first")
-    return pd.read_csv(dataset_path)
+def df() -> pd.DataFrame:
+    # Generate a deterministic, labeled SIMULATED_OFFLINE fixture so clean-clone
+    # test runs do not silently skip split/data-quality coverage.
+    from ml.preprocessing.generate_dataset import generate_episodes
+
+    return pd.DataFrame(asdict(episode) for episode in generate_episodes(40, 20260404))
 
 
 @pytest.fixture(scope="session")

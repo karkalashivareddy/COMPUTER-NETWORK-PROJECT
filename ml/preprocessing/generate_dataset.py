@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import itertools
 import json
 import random
 from dataclasses import asdict, dataclass
@@ -34,6 +35,39 @@ NUMERIC_FEATURES = [
     "timeout_count",
     "availability_pct",
 ]
+
+
+FAULT_LOG_TEMPLATES = {
+    "healthy": [
+        "all links up", "ospf adjacency stable", "dns resolver responded",
+        "latency within baseline", "no packet loss observed",
+    ],
+    "link_failure": [
+        "interface eth1 link down", "carrier loss detected on uplink",
+        "ospf neighbor lost on backbone link", "route withdrawn due to link down",
+        "interface flap observed",
+    ],
+    "router_unavailable": [
+        "router unreachable", "snmp poll timeout", "no route to host for management address",
+        "device heartbeat missing", "control plane unreachable",
+    ],
+    "packet_loss": [
+        "packet drops detected on forwarding path", "icmp echo reply missing",
+        "retransmission increasing", "timeout waiting for ack", "flow experienced loss",
+    ],
+    "high_latency": [
+        "latency threshold exceeded", "rtt p95 high", "slow response from gateway",
+        "jitter increased", "application response delayed",
+    ],
+    "dns_failure": [
+        "dns query timeout", "resolver returned servfail", "nxdomain for monitored record",
+        "dns failure rate above threshold", "name resolution failed",
+    ],
+    "congestion": [
+        "queue depth high", "interface queue full", "congestion detected on edge link",
+        "bufferbloat symptoms observed", "dropped packets due to queue overflow",
+    ],
+}
 
 
 @dataclass
@@ -68,63 +102,68 @@ def _log_templates(fault: str, rng: random.Random) -> str:
         "telemetry window aggregated",
         f"collector_id=collector-{rng.randint(1,5)}",
     ]
-    by_fault = {
-        "healthy": [
-            "all links up",
-            "ospf adjacency stable",
-            "dns resolver responded",
-            "latency within baseline",
-            "no packet loss observed",
-        ],
-        "link_failure": [
-            "interface eth1 link down",
-            "carrier loss detected on uplink",
-            "ospf neighbor lost on backbone link",
-            "route withdrawn due to link down",
-            "interface flap observed",
-        ],
-        "router_unavailable": [
-            "router unreachable",
-            "snmp poll timeout",
-            "no route to host for management address",
-            "device heartbeat missing",
-            "control plane unreachable",
-        ],
-        "packet_loss": [
-            "packet drops detected on forwarding path",
-            "icmp echo reply missing",
-            "retransmission increasing",
-            "timeout waiting for ack",
-            "flow experienced loss",
-        ],
-        "high_latency": [
-            "latency threshold exceeded",
-            "rtt p95 high",
-            "slow response from gateway",
-            "jitter increased",
-            "application response delayed",
-        ],
-        "dns_failure": [
-            "dns query timeout",
-            "resolver returned servfail",
-            "nxdomain for monitored record",
-            "dns failure rate above threshold",
-            "name resolution failed",
-        ],
-        "congestion": [
-            "queue depth high",
-            "interface queue full",
-            "congestion detected on edge link",
-            "bufferbloat symptoms observed",
-            "dropped packets due to queue overflow",
-        ],
-    }
-    msgs = common + rng.sample(by_fault[fault], k=min(4, len(by_fault[fault])))
+    msgs = common + rng.sample(FAULT_LOG_TEMPLATES[fault], k=min(4, len(FAULT_LOG_TEMPLATES[fault])))
     # add a small amount of benign noise but no labels
     noise = rng.choice(["bgp keepalive received", "syslog heartbeat", "config unchanged", "backup path available"])
     msgs.append(noise)
     rng.shuffle(msgs)
     return " | ".join(msgs)
+
+
+def template_family_key(fault: str, log_text: str) -> tuple[str, ...]:
+    """Return the generated four-of-five fault-template family for an episode."""
+    if fault not in FAULT_LOG_TEMPLATES:
+        raise ValueError(f"Unsupported fault class for template grouping: {fault}")
+    return tuple(sorted(phrase for phrase in FAULT_LOG_TEMPLATES[fault] if phrase in log_text))
+
+
+def assign_group_splits(episodes: list[Episode], seed: int) -> None:
+    """Assign whole class/template families to one deterministic data split."""
+    by_class: dict[str, dict[tuple[str, ...], list[Episode]]] = {fault: {} for fault in FAULT_CLASSES}
+    for episode in episodes:
+        if episode.fault_class not in by_class:
+            raise ValueError(f"Unsupported fault class for grouped split: {episode.fault_class}")
+        family = template_family_key(episode.fault_class, episode.log_text)
+        if len(family) != 4:
+            raise ValueError(
+                f"Expected exactly four fault-specific templates for {episode.fault_class}; found {len(family)}"
+            )
+        by_class[episode.fault_class].setdefault(family, []).append(episode)
+
+    targets = {"train": 0.70, "val": 0.15, "test": 0.15}
+    rng = random.Random(seed)
+    for fault in FAULT_CLASSES:
+        groups = sorted(by_class[fault].items())
+        if len(groups) < 3:
+            raise ValueError(
+                f"Grouped split requires at least three template families for {fault}; found {len(groups)}"
+            )
+        # Keep all groups intact. Choosing one group for each held-out split leaves
+        # the remaining groups in train; optimize episode proportions subject to that.
+        tie_order = list(range(len(groups)))
+        rng.shuffle(tie_order)
+        rank = {group_index: position for position, group_index in enumerate(tie_order)}
+        total = sum(len(members) for _, members in groups)
+        best: tuple[float, int, int] | None = None
+        for val_index, test_index in itertools.permutations(range(len(groups)), 2):
+            val_count = len(groups[val_index][1])
+            test_count = len(groups[test_index][1])
+            train_count = total - val_count - test_count
+            fractions = {
+                "train": train_count / total,
+                "val": val_count / total,
+                "test": test_count / total,
+            }
+            error = sum((fractions[name] - targets[name]) ** 2 for name in targets)
+            candidate = (error, rank[val_index], rank[test_index])
+            if best is None or candidate < best:
+                best = candidate
+                selected = (val_index, test_index)
+        val_index, test_index = selected
+        for group_index, (_, members) in enumerate(groups):
+            split = "val" if group_index == val_index else "test" if group_index == test_index else "train"
+            for episode in members:
+                episode.split = split
 
 
 def _features_for_fault(fault: str, rng: random.Random) -> dict[str, Any]:
@@ -223,23 +262,17 @@ def generate_episodes(episodes_per_class: int, seed: int) -> list[Episode]:
         for i in range(episodes_per_class):
             ep_seed = rng.randint(0, 2**31 - 1)
             erng = random.Random(ep_seed)
-            # 70/15/15 by index
-            if i < int(episodes_per_class * 0.7):
-                split = "train"
-            elif i < int(episodes_per_class * 0.85):
-                split = "val"
-            else:
-                split = "test"
             features = _features_for_fault(fault, erng)
             log_text = _log_templates(fault, erng)
             episodes.append(Episode(
                 episode_id=f"{fault}-{i:04d}",
                 fault_class=fault,
                 seed=ep_seed,
-                split=split,
+                split="",
                 log_text=log_text,
                 **features,
             ))
+    assign_group_splits(episodes, seed)
     # deterministic order
     episodes.sort(key=lambda e: (e.fault_class, e.episode_id))
     return episodes
@@ -253,7 +286,7 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def write_outputs(episodes: list[Episode], out_dir: Path, manifest_path: Path) -> dict[str, Any]:
+def write_outputs(episodes: list[Episode], out_dir: Path, manifest_path: Path, generator_seed: int) -> dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     csv_path = out_dir / "episodes.csv"
@@ -270,13 +303,16 @@ def write_outputs(episodes: list[Episode], out_dir: Path, manifest_path: Path) -
             f.write(json.dumps(asdict(ep), ensure_ascii=False) + "\n")
 
     manifest = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "mode": "SIMULATED_OFFLINE",
+        "generator_seed": generator_seed,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "generator": "ml/preprocessing/generate_dataset.py",
         "description": "Simulated episode-level network telemetry/log templates for supervised fault classification. No real network captures.",
         "label_isolation": "Ground-truth labels are stored only in dataset files for offline training/evaluation; they are excluded from model feature inputs.",
-        "split_strategy": "Deterministic per-class index split: 70% train, 15% val, 15% test. No overlapping episodes/windows.",
+        "split_strategy": "Deterministic class-stratified template-family group split; complete four-of-five phrase groups stay in one split. Episode proportions approximate 70/15/15 subject to indivisible groups.",
+        "group_definition": "Fault class plus sorted tuple of the four fault-specific phrases in generated log_text; group identifier is derived for splitting and is not a model feature or dataset column.",
+        "template_families_per_class": 5,
         "episodes_per_class": int(len(episodes) / len(FAULT_CLASSES)),
         "total_episodes": len(episodes),
         "classes": FAULT_CLASSES,
@@ -301,7 +337,7 @@ def main() -> None:
     if args.episodes_per_class < 30:
         raise SystemExit("episodes-per-class must be >= 30")
     episodes = generate_episodes(args.episodes_per_class, args.seed)
-    manifest = write_outputs(episodes, Path(args.out_dir), Path(args.manifest))
+    manifest = write_outputs(episodes, Path(args.out_dir), Path(args.manifest), args.seed)
     print(json.dumps({"ok": True, "total_episodes": len(episodes), "manifest": args.manifest, "classes": manifest["class_counts"]}, indent=2))
 
 

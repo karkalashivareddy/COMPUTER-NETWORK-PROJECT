@@ -4,12 +4,8 @@ This script is for exercising ingestion, ClickHouse storage and the UI with
 data that is explicitly labelled REPLAY + SIMULATED_OFFLINE. It never emits
 LIVE telemetry and must not be used as live lab evidence.
 
-Usage:
-    python scripts/replay_simulated_telemetry.py \
-        --base-url http://127.0.0.1:18088 \
-        --email admin@netsentinel.local \
-        --password 'NetSentinel!2026' \
-        --limit 50
+Usage: python scripts/replay_simulated_telemetry.py --email <local-operator-email>
+Set NETSENTINEL_REPLAY_PASSWORD or enter it at the secure prompt.
 
 Requires the backend to be running and an account with ADMIN or OPERATOR role.
 """
@@ -17,15 +13,16 @@ Requires the backend to be running and an account with ADMIN or OPERATOR role.
 from __future__ import annotations
 
 import argparse
+import getpass
 import http.cookiejar
 import json
+import os
 import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-EXPERIMENT_ID = "sim-offline-v1"
 PROVENANCE = "SIMULATED_OFFLINE"
 
 FAULT_TO_EVENT = {
@@ -129,7 +126,6 @@ def build_measurements(episode: dict, observed_at: datetime) -> list[dict]:
                 "value": float(value),
                 "unit": unit,
                 "observedAt": stamp,
-                "experimentId": EXPERIMENT_ID,
                 "provenance": PROVENANCE,
                 "mode": "REPLAY",
             }
@@ -154,8 +150,7 @@ def load_episodes(path: Path, limit: int, offset: int) -> list[dict]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Replay SIMULATED_OFFLINE episodes as REPLAY telemetry")
     parser.add_argument("--base-url", default="http://127.0.0.1:18088")
-    parser.add_argument("--email", default="admin@netsentinel.local")
-    parser.add_argument("--password", required=True)
+    parser.add_argument("--email", required=True)
     parser.add_argument(
         "--dataset",
         type=Path,
@@ -165,6 +160,12 @@ def main() -> int:
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--batch-size", type=int, default=100)
     args = parser.parse_args()
+
+    password = os.environ.get("NETSENTINEL_REPLAY_PASSWORD")
+    if not password:
+        if not sys.stdin.isatty():
+            parser.error("set NETSENTINEL_REPLAY_PASSWORD or run interactively for a secure password prompt")
+        password = getpass.getpass("NetSentinel account password: ")
 
     if not args.dataset.is_file():
         print(f"dataset not found: {args.dataset}", file=sys.stderr)
@@ -176,7 +177,7 @@ def main() -> int:
         return 1
 
     client = Client(args.base_url)
-    client.login(args.email, args.password)
+    client.login(args.email, password)
     print(f"authenticated as {args.email}; replaying {len(episodes)} episodes as REPLAY/{PROVENANCE}")
 
     now = datetime.now(timezone.utc)
@@ -194,7 +195,6 @@ def main() -> int:
                 "events": batch,
                 "provenance": PROVENANCE,
                 "mode": "REPLAY",
-                "experimentId": EXPERIMENT_ID,
             },
         )
         accepted += int(result.get("accepted", 0))
@@ -207,7 +207,7 @@ def main() -> int:
             client.post("/api/v1/telemetry/measurements", measurement)
             measurements += 1
 
-    print(f"done: events_accepted={accepted} measurements={measurements} experiment={EXPERIMENT_ID}")
+    print(f"done: events_accepted={accepted} measurements={measurements} experiment_association=none")
     print("Reminder: this data is REPLAY of a SIMULATED_OFFLINE dataset, not live lab evidence.")
     return 0
 

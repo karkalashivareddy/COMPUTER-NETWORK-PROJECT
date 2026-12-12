@@ -1,0 +1,22 @@
+﻿{
+    "web_origin":  "http://127.0.0.1:25180/",
+    "data_mode":  "REPLAY",
+    "clickhouse_origin":  "http://127.0.0.1:28123/",
+    "ml_origin":  "http://127.0.0.1:28000/",
+    "secrets_recorded":  false,
+    "event_id":  "rc-e2e-c1876458242c4b40a59bf9f7fb8a995e",
+    "timestamp_utc":  "2026-12-12T03:54:22.4460454Z",
+    "checks":  [
+                   "web home/login/healthz: PASS (HTTP 200)",
+                   "unauthenticated API: PASS (HTTP 401)",
+                   "admin CSRF/session login: PASS (roles=ADMIN,ANALYST,OPERATOR,VIEWER)",
+                   "Neo4j topology API: PASS (devices=10, links=10, mode=SIMULATED/OFFLINE)",
+                   "mutation without CSRF: PASS (HTTP 403)",
+                   "authenticated telemetry ingest: PASS (one REPLAY event accepted)",
+                   "ANALYST mutation denial: PASS (HTTP 403)",
+                   "ClickHouse-backed telemetry API readback: PASS",
+                   "ClickHouse raw and normalized persistence: PASS (one row each)",
+                   "ML ready/inference: PASS (ready=ready, models=4, class=unknown, unknown=True)",
+                   "isolated backend restart and persisted readback: PASS"
+               ]
+}

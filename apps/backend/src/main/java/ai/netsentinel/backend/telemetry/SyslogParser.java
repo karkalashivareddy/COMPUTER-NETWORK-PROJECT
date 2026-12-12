@@ -6,9 +6,12 @@ import java.time.Month;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -90,7 +93,9 @@ public class SyslogParser {
         if (protocol == null || protocol.isBlank()) {
             protocol = protocolFor(category, message);
         }
-        String deviceId = host == null ? input.sourceId() : host;
+        // A collector/source identity is not a device identity. Keep an absent
+        // device unknown instead of copying the source id into the device field.
+        String deviceId = host == null || host.isBlank() ? "" : host;
         String interfaceId = input.interfaceId();
         if (interfaceId == null || interfaceId.isBlank()) {
             Matcher link = LINK_STATE.matcher(message);
@@ -127,21 +132,81 @@ public class SyslogParser {
             attributes.put("neighborState", bgp.group(2).toLowerCase(Locale.ROOT));
         }
 
-        String eventId = input.eventId() == null || input.eventId().isBlank()
-                ? UUID.randomUUID().toString()
-                : input.eventId();
         String template = template(message);
         String correlationId = input.correlationId() == null || input.correlationId().isBlank()
                 ? "corr-" + UUID.randomUUID()
                 : input.correlationId();
-        OperatingMode mode = defaultMode == null ? OperatingMode.LIVE : defaultMode;
+        if (defaultMode == null) {
+            throw new IllegalArgumentException("Telemetry mode must be explicitly validated before parsing.");
+        }
+        OperatingMode mode = defaultMode;
         String provenance = sourceModeProvenance == null || sourceModeProvenance.isBlank() ? mode.name() : sourceModeProvenance;
         String experimentId = defaultExperimentId == null ? "" : defaultExperimentId;
+        String eventId = input.eventId() == null || input.eventId().isBlank()
+                ? stableEventId(input, deviceId, interfaceId, category, protocol, severity, eventType, safeMessage,
+                        template, attributes, mode, provenance, experimentId)
+                : input.eventId();
 
         return new NormalizedEvent(eventId, input.sourceId(), deviceId, interfaceId == null ? "" : interfaceId,
                 observedAt, Instant.now(), category, protocol, severity, eventType, truncate(safeMessage, 4096),
                 template, attributes, SCHEMA_VERSION, correlationId, experimentId, provenance, mode,
                 "raw:" + eventId, safeRaw, facility, redaction);
+    }
+
+    private String stableEventId(IngestionRequest.EventInput input, String deviceId, String interfaceId,
+            EventCategory category, String protocol, Severity severity, String eventType, String message,
+            String template, Map<String, Object> attributes, OperatingMode mode, String provenance,
+            String experimentId) {
+        Map<String, Object> identity = new LinkedHashMap<>();
+        identity.put("sourceId", input.sourceId());
+        identity.put("deviceId", deviceId);
+        identity.put("interfaceId", interfaceId == null ? "" : interfaceId);
+        identity.put("inputObservedAt", input.observedAt());
+        identity.put("category", category.name());
+        identity.put("protocol", protocol);
+        identity.put("severity", severity.name());
+        identity.put("eventType", eventType);
+        identity.put("message", message);
+        identity.put("inputMessage", input.message());
+        identity.put("template", template);
+        identity.put("attributes", canonicalValue(attributes));
+        identity.put("correlationId", input.correlationId());
+        identity.put("experimentId", experimentId);
+        identity.put("provenance", provenance);
+        identity.put("mode", mode.name());
+        identity.put("inputRawMessage", input.rawMessage());
+        identity.put("facility", input.facility());
+        identity.put("priority", input.priority());
+
+        byte[] serialized;
+        try {
+            serialized = objectMapper.writeValueAsBytes(identity);
+        } catch (RuntimeException ex) {
+            throw new IllegalStateException("Could not serialize the normalized event identity.", ex);
+        }
+        try {
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(serialized);
+            StringBuilder hex = new StringBuilder(digest.length * 2);
+            for (byte value : digest) {
+                hex.append(Character.forDigit((value >>> 4) & 0x0f, 16));
+                hex.append(Character.forDigit(value & 0x0f, 16));
+            }
+            return "sha256:" + hex;
+        } catch (NoSuchAlgorithmException ex) {
+            throw new IllegalStateException("SHA-256 is unavailable.", ex);
+        }
+    }
+
+    private static Object canonicalValue(Object value) {
+        if (value instanceof Map<?, ?> map) {
+            Map<String, Object> sorted = new TreeMap<>();
+            map.forEach((key, nested) -> sorted.put(String.valueOf(key), canonicalValue(nested)));
+            return sorted;
+        }
+        if (value instanceof java.util.List<?> list) {
+            return list.stream().map(SyslogParser::canonicalValue).toList();
+        }
+        return value;
     }
 
     private Parsed parseSyslog(String raw, Instant fallbackTime) {

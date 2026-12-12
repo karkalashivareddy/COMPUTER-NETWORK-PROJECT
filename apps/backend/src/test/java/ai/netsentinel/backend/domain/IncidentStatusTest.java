@@ -20,9 +20,9 @@ class IncidentStatusTest {
     }
 
     @Test
-    void mitigatedRequiresVerificationBeforeResolvedOrAllowsReturn() {
+    void mitigatedCanOnlyMoveToVerificationOrBackToInvestigation() {
         assertThat(IncidentStatus.MITIGATED.canTransitionTo(IncidentStatus.VERIFIED)).isTrue();
-        assertThat(IncidentStatus.MITIGATED.canTransitionTo(IncidentStatus.RESOLVED)).isTrue();
+        assertThat(IncidentStatus.MITIGATED.canTransitionTo(IncidentStatus.RESOLVED)).isFalse();
         assertThat(IncidentStatus.MITIGATED.canTransitionTo(IncidentStatus.INVESTIGATING)).isTrue();
     }
 

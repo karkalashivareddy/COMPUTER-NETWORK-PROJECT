@@ -115,8 +115,11 @@ public class TelemetryRepository {
                 """);
         List<Object> params = new java.util.ArrayList<>();
         appendFilters(sql, params, filters);
-        sql.append(" ORDER BY observed_at DESC LIMIT ?");
-        params.add(Math.min(filters.limit(), properties.queryMaxRows()));
+        sql.append(" ORDER BY observed_at DESC, event_id DESC LIMIT ? OFFSET ?");
+        int limit = Math.min(Math.min(Math.max(filters.limit(), 1), 1000), properties.queryMaxRows());
+        long offset = (long) Math.max(filters.page(), 0) * limit;
+        params.add(limit);
+        params.add(offset);
         try {
             return jdbc.query(sql.toString(), (rs, rowNum) -> {
                 Map<String, Object> row = new java.util.LinkedHashMap<>();
@@ -266,15 +269,15 @@ public class TelemetryRepository {
         }
     }
 
-    public void insertMeasurement(String id, String deviceId, String interfaceId, String metric, double value,
+    public void insertMeasurement(String id, String sourceId, String deviceId, String interfaceId, String metric, double value,
             String unit, Instant observedAt, String experimentId, String provenance, String mode) {
         try {
             jdbc.update("""
                     INSERT INTO netsentinel.measurements
-                    (measurement_id, device_id, interface_id, metric, value, unit, observed_at, ingested_at,
+                    (measurement_id, source_id, device_id, interface_id, metric, value, unit, observed_at, ingested_at,
                      experiment_id, provenance, mode)
-                    VALUES (?,?,?,?,?,?,?,?,?,?,?)
-                    """, id, nullToEmpty(deviceId), nullToEmpty(interfaceId), metric, value, unit,
+                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+                    """, id, sourceId, nullToEmpty(deviceId), nullToEmpty(interfaceId), metric, value, unit,
                     java.sql.Timestamp.from(observedAt), java.sql.Timestamp.from(Instant.now()),
                     nullToEmpty(experimentId), provenance, mode);
         } catch (DataAccessException ex) {
@@ -502,7 +505,7 @@ public class TelemetryRepository {
 
     public record EventFilters(String deviceId, String interfaceId, Severity severity, EventCategory category,
             String eventType, Instant since, Instant until, String search, int limit,
-            ai.netsentinel.backend.domain.OperatingMode mode, String experimentId) {
+            ai.netsentinel.backend.domain.OperatingMode mode, String experimentId, int page) {
     }
 
     public record ProbeObservation(String observationId, String probeType, String sourceId, String target,

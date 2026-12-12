@@ -310,7 +310,7 @@ export function ReportsPage() {
           {report ? (
             <Card title="Generated report" subtitle={`Report type ${String(report.reportType ?? "")}`}>
               <div className="row" style={{ gap: 8, marginBottom: 12 }}>
-                <ModeBadge mode="REPLAY" label="Stored export" />
+                <span className="pill" title="This export contains persisted records for the selected filters">Stored export</span>
                 <span className="tiny dim">Generated {formatDateTime(String(report.generatedAt ?? ""))}</span>
               </div>
               <pre className="code" style={{ maxHeight: 560 }}>

@@ -45,6 +45,11 @@ describe("mode helpers", () => {
     expect(modeClass("something-else")).toBe("mode-unavailable");
   });
 
+  it("keeps offline simulated evaluation data in the simulated category", () => {
+    expect(normalizeMode("SIMULATED_OFFLINE")).toBe("SIMULATED");
+    expect(modeClass("SIMULATED_OFFLINE")).toBe("mode-simulated");
+  });
+
   it("maps severities and statuses", () => {
     expect(severityClass("CRITICAL")).toBe("sev-critical");
     expect(severityClass("INFO")).toBe("sev-info");

@@ -20,7 +20,7 @@ if [[ ! -f "${TOPO}" ]]; then
 fi
 
 echo "Deploying ${TOPO}"
-containerlab deploy -t "${TOPO}" --reconfigure
+containerlab deploy -t "${TOPO}"
 
 echo
 echo "Waiting for OSPF to converge..."
@@ -28,9 +28,10 @@ sleep 15
 
 echo
 echo "Node status:"
-containerlab inspect -t "${TOPO}" || true
+containerlab inspect -t "${TOPO}"
 
 echo
-echo "Declared topology is now running. Any telemetry collected from here is"
+echo "Containerlab returned node status. This does not prove protocol or service health."
+echo "Any telemetry collected from here is"
 echo "LIVE lab evidence ONLY if it is emitted with provenance=containerlab and"
 echo "mode=LIVE. Replayed or synthetic records remain REPLAY/SIMULATED."

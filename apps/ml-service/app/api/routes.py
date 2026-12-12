@@ -1,8 +1,8 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Response
 
 from app.core.config import settings
 from app.core.constants import ARTIFACT_FILES
@@ -18,7 +18,7 @@ from app.schemas.contracts import (
     TrainResponse,
 )
 from app.services.inference import LIMITATIONS, predict, score_anomaly
-from app.services.model_store import model_store
+from app.services.model_store import ArtifactBundleError, evaluation_validity, model_store
 from app.services.validation import validate_predict_request
 
 router = APIRouter()
@@ -34,19 +34,21 @@ def health() -> HealthResponse:
 
 
 @router.get("/ready", response_model=ReadyResponse)
-def ready() -> ReadyResponse:
+def ready(response: Response) -> ReadyResponse:
     try:
         loaded = model_store.ensure_loaded()
-        return ReadyResponse(status="ready", model_loaded=True, model_version=str(loaded.metadata.get("model_version")), artifact_path=str(model_store.artifact_dir), timestamp=datetime.now(timezone.utc))
-    except Exception as exc:
-        return ReadyResponse(status="not_ready", model_loaded=False, artifact_path=str(model_store.artifact_dir), reason=str(exc), timestamp=datetime.now(timezone.utc))
+        return ReadyResponse(status="ready", model_loaded=True, model_version=str(loaded.metadata.get("model_version")), timestamp=datetime.now(timezone.utc))
+    except Exception:
+        response.status_code = 503
+        return ReadyResponse(status="not_ready", model_loaded=False, reason="Model artifacts are missing, corrupt, or incompatible.", timestamp=datetime.now(timezone.utc))
 
 
 @router.get("/models", response_model=ModelsResponse)
 def models() -> ModelsResponse:
-    meta = {}
+    loaded = None
     try:
-        meta = model_store.ensure_loaded().metadata
+        loaded = model_store.ensure_loaded()
+        meta = loaded.metadata
     except Exception:
         meta = {}
     infos: list[ModelInfo] = []
@@ -64,9 +66,10 @@ def models() -> ModelsResponse:
             version=str(meta.get("model_version", "untrained")),
             task=str(m.get("task", "unknown")),
             artifact=filename,
-            loaded=model_store.loaded is not None and (name == model_store.loaded.model_name or name == "isolation_forest_anomaly"),
+            loaded=loaded is not None and (name == loaded.model_name or name == "isolation_forest_anomaly"),
             trained_at=meta.get("trained_at"),
             metrics_summary=summary,
+            evaluation_validity=evaluation_validity(meta),
             notes=m.get("notes", []),
         ))
     return ModelsResponse(models=infos, default_model=settings.model_name)
@@ -79,10 +82,10 @@ def predict_endpoint(req: PredictRequest) -> PredictResponse:
         return predict(clean)
     except HTTPException:
         raise
-    except FileNotFoundError as exc:
-        raise _err(503, "MODEL_NOT_READY", str(exc))
-    except Exception as exc:
-        raise _err(500, "PREDICTION_FAILED", "Prediction failed", {"error": str(exc)})
+    except ArtifactBundleError:
+        raise _err(503, "MODEL_NOT_READY", "Model artifacts are unavailable or invalid.")
+    except Exception:
+        raise _err(500, "PREDICTION_FAILED", "Prediction failed")
 
 
 @router.post("/anomaly", response_model=AnomalyResponse, responses={422: {"model": ErrorResponse}})
@@ -92,10 +95,10 @@ def anomaly_endpoint(req: PredictRequest) -> AnomalyResponse:
         return score_anomaly(clean)
     except HTTPException:
         raise
-    except FileNotFoundError as exc:
-        raise _err(503, "MODEL_NOT_READY", str(exc))
-    except Exception as exc:
-        raise _err(500, "ANOMALY_FAILED", "Anomaly scoring failed", {"error": str(exc)})
+    except ArtifactBundleError:
+        raise _err(503, "MODEL_NOT_READY", "Model artifacts are unavailable or invalid.")
+    except Exception:
+        raise _err(500, "ANOMALY_FAILED", "Anomaly scoring failed")
 
 
 @router.post("/explain", response_model=PredictResponse, responses={422: {"model": ErrorResponse}})
@@ -109,10 +112,10 @@ def explain_endpoint(req: PredictRequest) -> PredictResponse:
         return result
     except HTTPException:
         raise
-    except FileNotFoundError as exc:
-        raise _err(503, "MODEL_NOT_READY", str(exc))
-    except Exception as exc:
-        raise _err(500, "EXPLAIN_FAILED", "Explanation failed", {"error": str(exc)})
+    except ArtifactBundleError:
+        raise _err(503, "MODEL_NOT_READY", "Model artifacts are unavailable or invalid.")
+    except Exception:
+        raise _err(500, "EXPLAIN_FAILED", "Explanation failed")
 
 
 @router.post("/train", response_model=TrainResponse)

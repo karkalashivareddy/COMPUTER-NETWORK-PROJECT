@@ -160,6 +160,16 @@ public class IncidentRepository {
                 .fetch().one().map(m -> ((Number) m.get("version")).intValue()).orElse(0);
     }
 
+    /** A closure transition is permitted only after a successful verification attached to an executed action. */
+    public boolean hasSuccessfulRecoveryVerification(String incidentId) {
+        return neo4j.query("""
+                MATCH (i:Incident {id:$id})-[:MITIGATED_BY]->(r:RecoveryAction)-[:VERIFIED_BY]->(v:VerificationResult)
+                WHERE r.status = 'EXECUTED' AND v.success = true
+                RETURN count(v) > 0 AS verified
+                """).bind(incidentId).to("id").fetch().one()
+                .map(row -> Boolean.TRUE.equals(row.get("verified"))).orElse(false);
+    }
+
     public void addNote(String incidentId, String noteId, String author, String body) {
         neo4j.query("""
                 MATCH (i:Incident {id:$incidentId})

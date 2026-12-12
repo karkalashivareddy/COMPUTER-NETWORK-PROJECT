@@ -5,7 +5,6 @@ import {
   EmptyState,
   ErrorState,
   LoadingState,
-  ModeBadge,
   Notice,
   PageHeader,
   StatCard,
@@ -24,6 +23,11 @@ interface ModelInfo {
   trained_at: string | null;
   metrics_summary: Record<string, unknown>;
   notes: string[];
+  evaluation_validity?: {
+    status: "valid" | "limited" | "invalid" | "unknown";
+    benchmark_usable: boolean;
+    reason: string;
+  };
 }
 
 interface ModelsPayload {
@@ -44,6 +48,11 @@ export function ModelsPage() {
   const models = data?.models?.models ?? [];
   const defaultModel = data?.models?.default_model;
   const available = data?.status === "AVAILABLE";
+  const metricsAccepted = models.length > 0 && models.every((model) =>
+    model.evaluation_validity?.status === "valid" && model.evaluation_validity.benchmark_usable === true,
+  );
+  const evaluationValidity = models.find((model) => !model.evaluation_validity?.benchmark_usable)?.evaluation_validity;
+  const evaluationStatus = evaluationValidity?.status ?? "unknown";
 
   return (
     <>
@@ -84,11 +93,20 @@ export function ModelsPage() {
         </Notice>
       )}
 
-      {available && (
-        <Notice tone="warn" title="Evidence classification">
-          All metrics below were measured on a synthetic SIMULATED_OFFLINE dataset. Perfect scores reflect separability of
-          the generated data, not field performance. Models are not calibrated; scores are ranking signals, not
-          probabilities.
+      {available && !metricsAccepted && (
+        <Notice tone="bad" title="Evaluation is not accepted">
+          {evaluationStatus === "invalid"
+            ? "The stored split reuses fault-specific log template families across train, validation and test. Historical scores are hidden until artifacts are regenerated and evaluated on disjoint template groups."
+            : evaluationStatus === "limited"
+              ? "The grouped held-out split contains only five template families per class and too few examples for a meaningful benchmark. Metrics are hidden until an adequately sized independent evaluation is available."
+              : "Evaluation provenance is missing or unrecognized, so benchmark metrics are hidden."} The dataset is
+          SIMULATED_OFFLINE, and no real-network accuracy or calibrated probability is claimed.
+        </Notice>
+      )}
+      {available && metricsAccepted && (
+        <Notice tone="warn" title="Synthetic evaluation">
+          Metrics are from SIMULATED_OFFLINE data and apply only to the declared grouped split. They do not establish
+          real-network performance. Scores are ranking signals, not calibrated probabilities.
         </Notice>
       )}
 
@@ -128,11 +146,13 @@ export function ModelsPage() {
                   <dd className="mono tiny">{formatDateTime(model.trained_at)}</dd>
                   <dt>Calibrated</dt>
                   <dd>
-                    <ModeBadge mode={(metrics.calibrated as boolean) ? "LIVE" : "OFFLINE"} label={(metrics.calibrated as boolean) ? "Calibrated" : "Not calibrated"} />
+                    <span className="pill" title="Calibration is a model property, not a network operating mode">
+                      Calibration: {metrics.calibrated ? "validated" : "not validated"}
+                    </span>
                   </dd>
                 </dl>
 
-                {Object.keys(test).length > 0 && (
+                {metricsAccepted && Object.keys(test).length > 0 && (
                   <div style={{ marginTop: 14 }}>
                     <div className="tiny dim" style={{ marginBottom: 6 }}>
                       Test split metrics (SIMULATED_OFFLINE)

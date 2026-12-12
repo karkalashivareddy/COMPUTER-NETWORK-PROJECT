@@ -54,6 +54,7 @@ export function DevicesPage() {
               <Search size={14} style={{ position: "absolute", left: 10, top: 10, color: "var(--text-dim)" }} />
               <input
                 className="input"
+                aria-label="Search devices by name, IP, or ID"
                 style={{ paddingLeft: 30, width: 230 }}
                 placeholder="Search name, IP, id…"
                 value={search}

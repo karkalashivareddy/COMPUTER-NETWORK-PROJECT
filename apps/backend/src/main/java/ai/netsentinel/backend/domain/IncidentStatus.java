@@ -20,7 +20,7 @@ public enum IncidentStatus {
             case DIAGNOSED -> EnumSet.of(ACKNOWLEDGED, INVESTIGATING, MITIGATED);
             case ACKNOWLEDGED -> EnumSet.of(INVESTIGATING, MITIGATED);
             case INVESTIGATING -> EnumSet.of(MITIGATED);
-            case MITIGATED -> EnumSet.of(VERIFIED, INVESTIGATING, RESOLVED);
+            case MITIGATED -> EnumSet.of(VERIFIED, INVESTIGATING);
             case VERIFIED -> EnumSet.of(RESOLVED, INVESTIGATING);
             case RESOLVED -> EnumSet.of(INVESTIGATING);
         };

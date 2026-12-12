@@ -98,6 +98,11 @@ public class IncidentService {
         if (!from.canTransitionTo(to)) {
             throw new ConflictException("Illegal incident transition " + from + " -> " + to + ".");
         }
+        if ((to == IncidentStatus.VERIFIED || to == IncidentStatus.RESOLVED)
+                && !incidents.hasSuccessfulRecoveryVerification(incidentId)) {
+            throw new ConflictException("Incident verification or resolution requires a successful independent "
+                    + "recovery verification attached to an executed action.");
+        }
         String timestampField = switch (to) {
             case ACKNOWLEDGED -> "acknowledgedAt";
             case MITIGATED -> "mitigatedAt";

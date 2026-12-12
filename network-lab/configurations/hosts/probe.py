@@ -15,6 +15,7 @@ import time
 
 DNS_HOST = "10.10.20.10"
 WEB_HOST = "10.10.20.20"
+EXPECTED_WEB_ADDRESS = "10.10.20.20"
 WEB_PORT = 80
 NAME = "web.netsentinel.lab"
 TIMEOUT_S = 2.0
@@ -27,6 +28,17 @@ def _query(txid: int, name: str) -> bytes:
     return header + labels + b"\x00" + struct.pack("!HH", 1, 1)
 
 
+def _dns_answer(data: bytes) -> dict:
+    if len(data) < 16:
+        return {"ok": False, "error": "short_response", "answer_count": 0, "address": None}
+    flags = struct.unpack("!H", data[2:4])[0]
+    question_count = struct.unpack("!H", data[4:6])[0]
+    answer_count = struct.unpack("!H", data[6:8])[0]
+    address = socket.inet_ntoa(data[-4:]) if answer_count else None
+    ok = bool(flags & 0x8000) and flags & 0x000F == 0 and question_count == 1 and answer_count > 0 and address == EXPECTED_WEB_ADDRESS
+    return {"ok": ok, "answer_count": answer_count, "address": address}
+
+
 def dns_probe() -> dict:
     started = time.perf_counter()
     try:
@@ -35,7 +47,7 @@ def dns_probe() -> dict:
             sock.sendto(_query(0x1234, NAME), (DNS_HOST, 53))
             data, _ = sock.recvfrom(512)
         elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
-        return {"ok": len(data) > 12, "latency_ms": elapsed_ms}
+        return {**_dns_answer(data), "latency_ms": elapsed_ms}
     except OSError as exc:
         return {"ok": False, "error": type(exc).__name__}
 
@@ -63,9 +75,9 @@ def tcp_samples() -> dict:
         except OSError:
             failures += 1
     if not latencies:
-        return {"loss_pct": 100.0, "samples": SAMPLES}
+        return {"connection_failure_pct": 100.0, "samples": SAMPLES}
     return {
-        "loss_pct": round(failures * 100.0 / SAMPLES, 1),
+        "connection_failure_pct": round(failures * 100.0 / SAMPLES, 1),
         "min_ms": round(min(latencies), 2),
         "avg_ms": round(sum(latencies) / len(latencies), 2),
         "max_ms": round(max(latencies), 2),

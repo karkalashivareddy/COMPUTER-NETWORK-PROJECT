@@ -10,22 +10,22 @@ interface TopologyGraphProps {
 }
 
 const KIND_COLOR: Record<string, string> = {
-  ROUTER: "#5eead4",
-  SWITCH: "#60a5fa",
-  HOST: "#c084fc",
-  FIREWALL: "#fbbf24",
+  ROUTER: "var(--topo-router)",
+  SWITCH: "var(--topo-switch)",
+  HOST: "var(--topo-host)",
+  FIREWALL: "var(--topo-firewall)",
 };
 
 function observedColor(device: DeviceNode): string {
   switch ((device.observedState ?? "").toUpperCase()) {
     case "UP":
-      return "#4ade80";
+      return "var(--topo-up)";
     case "DOWN":
-      return "#fb7185";
+      return "var(--topo-down)";
     case "DEGRADED":
-      return "#fbbf24";
+      return "var(--topo-firewall)";
     default:
-      return KIND_COLOR[device.kind] ?? "#8ba0bb";
+      return KIND_COLOR[device.kind] ?? "var(--topo-unknown)";
   }
 }
 
@@ -82,14 +82,14 @@ export function TopologyGraph({ devices, links, height = 520 }: TopologyGraphPro
                 y1={from.y}
                 x2={to.x}
                 y2={to.y}
-                stroke={down ? "#fb7185" : "rgba(125,165,214,0.34)"}
+                stroke={down ? "var(--topo-down)" : "var(--topo-link)"}
                 strokeWidth={down ? 2.2 : 1.5}
                 strokeDasharray={down ? "5 4" : undefined}
               />
               <text
                 x={(from.x + to.x) / 2}
                 y={(from.y + to.y) / 2 - 5}
-                fill="#5f7592"
+                fill="var(--topo-unknown)"
                 fontSize={8}
                 textAnchor="middle"
                 fontFamily="var(--font-mono)"
@@ -117,12 +117,12 @@ export function TopologyGraph({ devices, links, height = 520 }: TopologyGraphPro
               }}
             >
               <circle r={radius + 6} fill={color} opacity={0.09} />
-              <circle r={radius} fill="#0b1622" stroke={color} strokeWidth={2.2} filter="url(#topo-glow)" />
+              <circle r={radius} fill="var(--topo-node-fill)" stroke={color} strokeWidth={2.2} />
               <circle r={3} fill={color} />
               {device.openIncidents > 0 && (
                 <>
-                  <circle cx={radius - 2} cy={-(radius - 2)} r={6} fill="#fb7185" />
-                  <text x={radius - 2} y={-(radius - 5)} fontSize={7.5} fill="#1b060a" fontWeight={700}>
+                  <circle cx={radius - 2} cy={-(radius - 2)} r={6} fill="var(--topo-down)" />
+                  <text x={radius - 2} y={-(radius - 5)} fontSize={7.5} fill="#ffffff" fontWeight={700}>
                     {device.openIncidents}
                   </text>
                 </>
@@ -137,16 +137,16 @@ export function TopologyGraph({ devices, links, height = 520 }: TopologyGraphPro
       </svg>
       <div className="topo-legend">
         <span className="legend-item">
-          <span className="legend-swatch" style={{ background: "#4ade80" }} /> Observed UP
+          <span className="legend-swatch" style={{ background: "var(--topo-up)" }} /> Observed UP
         </span>
         <span className="legend-item">
-          <span className="legend-swatch" style={{ background: "#fb7185" }} /> Observed DOWN
+          <span className="legend-swatch" style={{ background: "var(--topo-down)" }} /> Observed DOWN
         </span>
         <span className="legend-item">
-          <span className="legend-swatch" style={{ background: "#5eead4" }} /> Router (no observation)
+          <span className="legend-swatch" style={{ background: "var(--topo-router)" }} /> Router (no observation)
         </span>
         <span className="legend-item">
-          <span className="legend-swatch" style={{ background: "#c084fc" }} /> Host (no observation)
+          <span className="legend-swatch" style={{ background: "var(--topo-host)" }} /> Host (no observation)
         </span>
         <span className="legend-item">Click a node for device detail</span>
       </div>

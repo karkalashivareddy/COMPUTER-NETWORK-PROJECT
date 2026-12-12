@@ -11,6 +11,8 @@ import org.slf4j.MDC;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -34,6 +36,12 @@ public class GlobalExceptionHandler {
         return response(HttpStatus.FORBIDDEN, "FORBIDDEN", ex.getMessage(), Map.of());
     }
 
+    @ExceptionHandler(AccessDeniedException.class)
+    ResponseEntity<ApiError> accessDenied(AccessDeniedException ex) {
+        return response(HttpStatus.FORBIDDEN, "FORBIDDEN", "You do not have permission to perform this action.",
+                Map.of());
+    }
+
     @ExceptionHandler(LabUnavailableException.class)
     ResponseEntity<ApiError> labUnavailable(LabUnavailableException ex) {
         return response(HttpStatus.SERVICE_UNAVAILABLE, "LAB_UNAVAILABLE", ex.getMessage(),
@@ -55,6 +63,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     ResponseEntity<ApiError> badRequest(IllegalArgumentException ex) {
         return response(HttpStatus.BAD_REQUEST, "BAD_REQUEST", ex.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    ResponseEntity<ApiError> unreadableRequest(HttpMessageNotReadableException ex) {
+        return response(HttpStatus.BAD_REQUEST, "MALFORMED_REQUEST", "Request body could not be parsed.", Map.of());
     }
 
     @ExceptionHandler(Exception.class)

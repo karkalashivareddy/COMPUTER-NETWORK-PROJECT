@@ -6,15 +6,16 @@ import { useAuth } from "../context/AuthContext";
 import { ApiRequestError } from "../lib/api";
 
 export function LoginPage() {
-  const { session, loading, login } = useAuth();
+  const { session, loading, authError, login } = useAuth();
   const location = useLocation();
-  const [email, setEmail] = useState("admin@netsentinel.local");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   if (!loading && session?.authenticated) {
-    const target = (location.state as { from?: string } | null)?.from ?? "/";
+    const requested = (location.state as { from?: string } | null)?.from;
+    const target = requested?.startsWith("/") && !requested.startsWith("//") ? requested : "/overview";
     return <Navigate to={target} replace />;
   }
 
@@ -32,7 +33,7 @@ export function LoginPage() {
   }
 
   return (
-    <div className="auth-shell">
+    <main className="auth-shell">
       <section className="auth-hero">
         <div className="brand">
           <div className="brand-mark" />
@@ -84,6 +85,14 @@ export function LoginPage() {
           </div>
 
           <div className="stack">
+            {authError && (
+              <div className="notice warn" role="status">
+                <div>
+                  <strong style={{ display: "block", marginBottom: 2 }}>Authentication service unavailable</strong>
+                  {authError}
+                </div>
+              </div>
+            )}
             <div className="field">
               <label htmlFor="email">Work email</label>
               <input
@@ -122,18 +131,8 @@ export function LoginPage() {
             </button>
           </div>
 
-          <div className="auth-hint">
-            <strong style={{ color: "var(--text-muted)" }}>Development seed</strong>
-            <br />
-            When <code>NETSENTINEL_DEV_SEED=true</code> and the graph is empty, the backend seeds four accounts:
-            <br />
-            <code>admin@</code>, <code>operator@</code>, <code>analyst@</code>, <code>viewer@netsentinel.local</code>.
-            <br />
-            The password is the value of <code>NETSENTINEL_BOOTSTRAP_ADMIN_PASSWORD</code>. It is never rendered from
-            the server.
-          </div>
         </form>
       </section>
-    </div>
+    </main>
   );
 }

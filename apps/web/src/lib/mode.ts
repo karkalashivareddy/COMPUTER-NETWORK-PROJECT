@@ -4,6 +4,7 @@ export const MODE_SEMANTICS: Record<string, string> = {
   LIVE: "Observed from the live lab. Independently verifiable evidence.",
   REPLAY: "Replayed from stored observations. Not current live state.",
   SIMULATED: "Declared or synthetically generated. Not observed live.",
+  SIMULATED_OFFLINE: "Generated offline evaluation data. Not observed live.",
   OFFLINE: "Produced without a live network connection.",
   DEGRADED: "Result computed with a dependency unavailable; coverage is partial.",
   UNAVAILABLE: "No evidence available. Values must not be inferred.",
@@ -16,6 +17,7 @@ export function modeClass(mode?: string | null): string {
     case "REPLAY":
       return "mode-replay";
     case "SIMULATED":
+    case "SIMULATED_OFFLINE":
       return "mode-simulated";
     case "OFFLINE":
       return "mode-offline";
@@ -79,6 +81,7 @@ export function statusClass(status?: string | null): string {
 
 export function normalizeMode(mode?: string | null): OperatingMode | "UNKNOWN" {
   const value = (mode ?? "").toUpperCase();
+  if (value === "SIMULATED_OFFLINE") return "SIMULATED";
   if (["LIVE", "REPLAY", "SIMULATED", "OFFLINE", "DEGRADED", "UNAVAILABLE"].includes(value)) {
     return value as OperatingMode;
   }

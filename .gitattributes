@@ -1,0 +1,2 @@
+*.sh text eol=lf
+apps/backend/mvnw text eol=lf

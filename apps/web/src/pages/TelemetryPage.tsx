@@ -23,11 +23,11 @@ import type { MetricRow } from "../lib/types";
 type Tab = "events" | "metrics" | "probes" | "predictions";
 
 const SEVERITY_COLORS: Record<string, string> = {
-  CRITICAL: "#fb7185",
-  HIGH: "#fdba74",
-  MEDIUM: "#fbbf24",
-  LOW: "#60a5fa",
-  INFO: "#60a5fa",
+  CRITICAL: "var(--severity-critical)",
+  HIGH: "var(--severity-high)",
+  MEDIUM: "var(--severity-medium)",
+  LOW: "var(--severity-low)",
+  INFO: "var(--severity-info)",
 };
 
 export function TelemetryPage() {
@@ -168,6 +168,7 @@ export function TelemetryPage() {
                 <Search size={14} style={{ position: "absolute", left: 10, top: 10, color: "var(--text-dim)" }} />
                 <input
                   className="input"
+                  aria-label="Search telemetry messages"
                   style={{ paddingLeft: 30, width: 220 }}
                   placeholder="Search message…"
                   value={search}

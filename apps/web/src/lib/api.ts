@@ -52,11 +52,22 @@ export class ApiRequestError extends Error {
 
 let csrfState: CsrfResponse | null = null;
 let csrfInFlight: Promise<CsrfResponse> | null = null;
+const AUTH_PROBE_TIMEOUT_MS = 8_000;
+
+async function fetchWithTimeout(input: RequestInfo | URL, init: RequestInit = {}, timeoutMs = AUTH_PROBE_TIMEOUT_MS): Promise<Response> {
+  const controller = new AbortController();
+  const timeout = globalThis.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(input, { ...init, signal: controller.signal });
+  } finally {
+    globalThis.clearTimeout(timeout);
+  }
+}
 
 export async function ensureCsrf(force = false): Promise<CsrfResponse> {
   if (!force && csrfState) return csrfState;
   if (!force && csrfInFlight) return csrfInFlight;
-  csrfInFlight = fetch(`${API_ROOT}/auth/csrf`, { credentials: "include" })
+  csrfInFlight = fetchWithTimeout(`${API_ROOT}/auth/csrf`, { credentials: "include" })
     .then(async (response) => {
       if (!response.ok) throw await toError(response);
       const body = (await response.json()) as CsrfResponse;
@@ -95,17 +106,20 @@ async function toError(response: Response): Promise<ApiRequestError> {
   return new ApiRequestError(response.status, code, message, correlationId, details);
 }
 
-async function request<T>(path: string, init: RequestInit = {}, retry = true): Promise<T> {
+async function request<T>(path: string, init: RequestInit = {}, retry = true, timeoutMs?: number): Promise<T> {
   const method = (init.method ?? "GET").toUpperCase();
   const headers = authHeaders(init);
   if (method !== "GET" && method !== "HEAD" && method !== "OPTIONS") {
     const csrf = await ensureCsrf();
     headers.set(csrf.headerName, csrf.token);
   }
-  const response = await fetch(`${API_ROOT}${path}`, { ...init, headers, credentials: "include" });
+  const requestInit: RequestInit = { ...init, headers, credentials: "include" };
+  const response = timeoutMs
+    ? await fetchWithTimeout(`${API_ROOT}${path}`, requestInit, timeoutMs)
+    : await fetch(`${API_ROOT}${path}`, requestInit);
   if (response.status === 403 && retry && method !== "GET") {
     await ensureCsrf(true);
-    return request<T>(path, init, false);
+    return request<T>(path, init, false, timeoutMs);
   }
   if (response.status === 401) {
     if (typeof window !== "undefined") window.dispatchEvent(new Event("netsentinel:unauthorized"));
@@ -130,7 +144,7 @@ function query(params: Record<string, string | number | boolean | null | undefin
 
 export const api = {
   auth: {
-    session: () => request<SessionResponse>("/auth/session"),
+    session: () => request<SessionResponse>("/auth/session", {}, true, AUTH_PROBE_TIMEOUT_MS),
     login: (email: string, password: string) =>
       request<SessionResponse>("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
     logout: () => request<void>("/auth/logout", { method: "POST" }),

@@ -1,0 +1,45 @@
+{
+  "captured_on": "2026-12-11",
+  "source_commit": "163b8e68380536585e2e2a66244750c20563769a",
+  "working_tree": "dirty uncommitted",
+  "runtime": "netsentinel-preview-web-final at http://127.0.0.1:25183; image sha256:af168c52252e372e9c9e32f14d4a435b6ace3a96f5fb30c94188c6b8ccaad8d2; no backend attached",
+  "files": [
+    {
+      "path": "screenshots/landing-1440-current.png",
+      "route": "/",
+      "viewport": "1440x1000",
+      "capture": "Microsoft Edge via Playwright CLI; full page",
+      "bytes": 431903,
+      "sha256": "c26954135a8e983387aeff5de9fe22c47733b0e79d78819aaab22cfdd97139f3"
+    },
+    {
+      "path": "screenshots/landing-390-current.png",
+      "route": "/",
+      "viewport": "390x844",
+      "capture": "Microsoft Edge via Playwright CLI; full page",
+      "bytes": 294517,
+      "sha256": "4aca5c988c50d84da76de1447698ebeec5976f183a7e023644297e133e7e8e45"
+    },
+    {
+      "path": "screenshots/landing-320-current.png",
+      "route": "/",
+      "viewport": "320x844",
+      "capture": "Microsoft Edge via Playwright CLI; full page",
+      "bytes": 294772,
+      "sha256": "89ef8cc984d118fa7ef0fffeae6f120b22187171d52193d842dff8c46e826eb8"
+    },
+    {
+      "path": "screenshots/login-1440-current.png",
+      "route": "/login",
+      "viewport": "1440x1000",
+      "capture": "Microsoft Edge via Playwright CLI; full page",
+      "bytes": 409044,
+      "sha256": "ca3dbe440e6a65b0606ac25361a9ffd53dfca4e9d8046515784bf9e5abb04c20"
+    }
+  ],
+  "limitations": [
+    "Public pages only; no authenticated console.",
+    "Microsoft Edge only; Playwright bundled Chromium executable unavailable.",
+    "Screenshots are inspected evidence, not automated accessibility or performance evidence."
+  ]
+}

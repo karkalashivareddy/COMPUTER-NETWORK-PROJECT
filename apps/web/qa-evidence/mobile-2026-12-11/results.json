@@ -1,0 +1,197 @@
+{
+  "runId": "mobile-2026-12-11",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "viewportHeight": 844,
+  "emulatedReducedMotion": true,
+  "routes": [
+    {
+      "route": "/",
+      "viewport": "320x844",
+      "title": "NetSentinel AI",
+      "width": 320,
+      "rootClientWidth": 320,
+      "rootScrollWidth": 320,
+      "bodyScrollWidth": 320,
+      "horizontalOverflow": false,
+      "mainLandmark": true,
+      "menuButton": {
+        "width": 44,
+        "height": 44
+      },
+      "reducedMotionMatches": true,
+      "computedTransitionDuration": "1e-05s",
+      "computedAnimationDuration": "1e-05s",
+      "scrollBehavior": "auto",
+      "authForm": false,
+      "keyboard": {
+        "opened": {
+          "expanded": "true",
+          "focusIsToggle": true,
+          "linkHeights": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ]
+        },
+        "tabFocus": {
+          "label": "Product",
+          "href": "#product"
+        },
+        "closed": {
+          "expanded": "false",
+          "focusReturned": true
+        }
+      },
+      "screenshot": "home-320.png"
+    },
+    {
+      "route": "/login",
+      "viewport": "320x844",
+      "title": "NetSentinel AI",
+      "width": 320,
+      "rootClientWidth": 320,
+      "rootScrollWidth": 320,
+      "bodyScrollWidth": 320,
+      "horizontalOverflow": false,
+      "mainLandmark": true,
+      "menuButton": null,
+      "reducedMotionMatches": true,
+      "computedTransitionDuration": "1e-05s",
+      "computedAnimationDuration": "1e-05s",
+      "scrollBehavior": "auto",
+      "authForm": true,
+      "keyboard": null,
+      "screenshot": "login-320.png"
+    },
+    {
+      "route": "/",
+      "viewport": "360x844",
+      "title": "NetSentinel AI",
+      "width": 360,
+      "rootClientWidth": 360,
+      "rootScrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "horizontalOverflow": false,
+      "mainLandmark": true,
+      "menuButton": {
+        "width": 44,
+        "height": 44
+      },
+      "reducedMotionMatches": true,
+      "computedTransitionDuration": "1e-05s",
+      "computedAnimationDuration": "1e-05s",
+      "scrollBehavior": "auto",
+      "authForm": false,
+      "keyboard": {
+        "opened": {
+          "expanded": "true",
+          "focusIsToggle": true,
+          "linkHeights": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ]
+        },
+        "tabFocus": {
+          "label": "Product",
+          "href": "#product"
+        },
+        "closed": {
+          "expanded": "false",
+          "focusReturned": true
+        }
+      },
+      "screenshot": "home-360.png"
+    },
+    {
+      "route": "/login",
+      "viewport": "360x844",
+      "title": "NetSentinel AI",
+      "width": 360,
+      "rootClientWidth": 360,
+      "rootScrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "horizontalOverflow": false,
+      "mainLandmark": true,
+      "menuButton": null,
+      "reducedMotionMatches": true,
+      "computedTransitionDuration": "1e-05s",
+      "computedAnimationDuration": "1e-05s",
+      "scrollBehavior": "auto",
+      "authForm": true,
+      "keyboard": null,
+      "screenshot": "login-360.png"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "title": "NetSentinel AI",
+      "width": 390,
+      "rootClientWidth": 390,
+      "rootScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "mainLandmark": true,
+      "menuButton": {
+        "width": 44,
+        "height": 44
+      },
+      "reducedMotionMatches": true,
+      "computedTransitionDuration": "1e-05s",
+      "computedAnimationDuration": "1e-05s",
+      "scrollBehavior": "auto",
+      "authForm": false,
+      "keyboard": {
+        "opened": {
+          "expanded": "true",
+          "focusIsToggle": true,
+          "linkHeights": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ]
+        },
+        "tabFocus": {
+          "label": "Product",
+          "href": "#product"
+        },
+        "closed": {
+          "expanded": "false",
+          "focusReturned": true
+        }
+      },
+      "screenshot": "home-390.png"
+    },
+    {
+      "route": "/login",
+      "viewport": "390x844",
+      "title": "NetSentinel AI",
+      "width": 390,
+      "rootClientWidth": 390,
+      "rootScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "mainLandmark": true,
+      "menuButton": null,
+      "reducedMotionMatches": true,
+      "computedTransitionDuration": "1e-05s",
+      "computedAnimationDuration": "1e-05s",
+      "scrollBehavior": "auto",
+      "authForm": true,
+      "keyboard": null,
+      "screenshot": "login-390.png"
+    }
+  ]
+}

@@ -1,0 +1,1939 @@
+{
+    "audit_date":  "2026-12-12",
+    "baseline_commit":  "163b8e68380536585e2e2a66244750c20563769a",
+    "current_commit":  "163b8e68380536585e2e2a66244750c20563769a (release changes staged; commit and direct push pending)",
+    "branch":  "codex/release-execution",
+    "committed":  false,
+    "pushed":  false,
+    "deployed":  false,
+    "release_verdict":  "PARTIAL / NOT_RELEASE_READY",
+    "tracked_path_count":  200,
+    "audit_inventory":  [
+                            {
+                                "path":  ".env.example",
+                                "workstream":  "E",
+                                "audit_state":  "COORDINATOR_REVIEWED_CHANGE_UNVERIFIED"
+                            },
+                            {
+                                "path":  ".gitignore",
+                                "workstream":  "F",
+                                "audit_state":  "NOT_YET_REVIEWED"
+                            },
+                            {
+                                "path":  "AGENTS.md",
+                                "workstream":  "F",
+                                "audit_state":  "NOT_YET_REVIEWED"
+                            },
+                            {
+                                "path":  "CONTRIBUTING.md",
+                                "workstream":  "F",
+                                "audit_state":  "NOT_YET_REVIEWED"
+                            },
+                            {
+                                "path":  "README.md",
+                                "workstream":  "F/E",
+                                "audit_state":  "PENDING_RECONCILIATION"
+                            },
+                            {
+                                "path":  "SECURITY.md",
+                                "workstream":  "F",
+                                "audit_state":  "NOT_YET_REVIEWED"
+                            },
+                            {
+                                "path":  "apps/backend/.mvn/wrapper/maven-wrapper.properties",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/Dockerfile",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/mvnw",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/mvnw.cmd",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/pom.xml",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/NetSentinelBackendApplication.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/admin/AdminController.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/audit/AuditService.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/auth/AuthController.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/common/ApiError.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/common/CorrelationIdFilter.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/common/Exceptions.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/common/GlobalExceptionHandler.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/common/PageResponse.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/config/AppProperties.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/config/ApplicationConfig.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/copilot/CopilotController.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/copilot/CopilotService.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/diagnosis/DiagnosisController.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/diagnosis/DiagnosisDtos.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/diagnosis/DiagnosisService.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/diagnosis/RuleEngine.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/domain/EventCategory.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/domain/FaultClass.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/domain/IncidentStatus.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/domain/OperatingMode.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/domain/RoleName.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/domain/Severity.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/graph/GraphInitializer.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/graph/GraphSchema.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/graph/UserGraphRepository.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/incident/IncidentController.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/incident/IncidentDtos.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/incident/IncidentRepository.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/incident/IncidentService.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/ml/MlClient.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/realtime/EventStreamController.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/realtime/EventStreamService.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/recovery/RecoveryController.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/recovery/RecoveryService.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/report/ReportController.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/report/ReportService.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/security/LoginRateLimiter.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/security/NetSentinelUserDetailsService.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/security/SecurityConfig.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/system/SystemController.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/system/SystemService.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/telemetry/ClickHouseConfig.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/telemetry/ClickHouseSchemaInitializer.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/telemetry/IngestionRequest.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/telemetry/NormalizedEvent.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/telemetry/SyslogParser.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/telemetry/TelemetryController.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/telemetry/TelemetryDtos.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/telemetry/TelemetryRepository.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/telemetry/TelemetryService.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/topology/ConfigDiffService.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/topology/TopologyController.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/topology/TopologyDtos.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/java/ai/netsentinel/backend/topology/TopologyRepository.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/resources/application-dev.yml",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/resources/application.properties",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/main/resources/application.yml",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/test/java/ai/netsentinel/backend/NetSentinelBackendApplicationTests.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/test/java/ai/netsentinel/backend/TestNetSentinelBackendApplication.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/test/java/ai/netsentinel/backend/TestcontainersConfiguration.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/test/java/ai/netsentinel/backend/diagnosis/RuleEngineTest.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/test/java/ai/netsentinel/backend/domain/IncidentStatusTest.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/backend/src/test/java/ai/netsentinel/backend/telemetry/SyslogParserTest.java",
+                                "workstream":  "A",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/.gitignore",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/Dockerfile",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/IMPLEMENTATION_NOTES.md",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/README.md",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/__init__.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/api/__init__.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/api/routes.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/core/__init__.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/core/config.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/core/constants.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/main.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/models/__init__.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/models/wrappers.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/schemas/__init__.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/schemas/contracts.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/services/__init__.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/services/inference.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/services/model_store.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/services/rules.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/app/services/validation.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/artifacts/model_metadata.json",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/requirements.txt",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/tests/__init__.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/tests/conftest.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/tests/test_api.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/tests/test_data_quality.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/ml-service/tests/test_validation_and_behavior.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/Dockerfile",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/index.html",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/nginx.conf",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/package-lock.json",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/package.json",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/App.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/components/Layout.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/components/TopologyGraph.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/components/charts.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/components/ui.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/context/AuthContext.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/context/StreamContext.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/lib/api.ts",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/lib/format.ts",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/lib/mode.ts",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/lib/types.ts",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/lib/useAsync.ts",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/main.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/AdminPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/CopilotPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/DeviceDetailPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/DevicesPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/DiagnosisPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/IncidentDetailPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/IncidentsPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/LoginPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/ModelsPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/OverviewPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/RecoveryPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/ReportsPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/StreamPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/TelemetryPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/pages/TopologyPage.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/styles/global.css",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/test/format.test.ts",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/test/setup.ts",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/test/ui.test.tsx",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/src/vite-env.d.ts",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/tsconfig.app.json",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/tsconfig.app.tsbuildinfo",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/tsconfig.json",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/tsconfig.node.json",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/tsconfig.node.tsbuildinfo",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "apps/web/vite.config.ts",
+                                "workstream":  "D",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "compose.yaml",
+                                "workstream":  "E",
+                                "audit_state":  "COORDINATOR_REVIEWED_CHANGE_UNVERIFIED"
+                            },
+                            {
+                                "path":  "datasets/manifests/README.md",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "datasets/manifests/simulated_episodes_v1.json",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "datasets/samples/.gitignore",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "datasets/schemas/README.md",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "datasets/schemas/predict_request.schema.json",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "docs/planning/ACCEPTANCE_MATRIX.md",
+                                "workstream":  "F/E",
+                                "audit_state":  "PENDING_RECONCILIATION"
+                            },
+                            {
+                                "path":  "docs/planning/ENVIRONMENT_AUDIT.md",
+                                "workstream":  "F/E",
+                                "audit_state":  "PENDING_RECONCILIATION"
+                            },
+                            {
+                                "path":  "docs/planning/IMPLEMENTATION_STATUS.md",
+                                "workstream":  "F/E",
+                                "audit_state":  "PENDING_RECONCILIATION"
+                            },
+                            {
+                                "path":  "docs/planning/MASTER_IMPLEMENTATION_PLAN.md",
+                                "workstream":  "F/E",
+                                "audit_state":  "PENDING_RECONCILIATION"
+                            },
+                            {
+                                "path":  "docs/planning/PROJECT_REQUIREMENTS.md",
+                                "workstream":  "F/E",
+                                "audit_state":  "PENDING_RECONCILIATION"
+                            },
+                            {
+                                "path":  "docs/planning/RISK_REGISTER.md",
+                                "workstream":  "F/E",
+                                "audit_state":  "PENDING_RECONCILIATION"
+                            },
+                            {
+                                "path":  "docs/research/INDUSTRY_AND_ACADEMIC_RESEARCH.md",
+                                "workstream":  "F/E",
+                                "audit_state":  "PENDING_RECONCILIATION"
+                            },
+                            {
+                                "path":  "docs/research/INNOVATION_AND_DIFFERENTIATION.md",
+                                "workstream":  "F/E",
+                                "audit_state":  "PENDING_RECONCILIATION"
+                            },
+                            {
+                                "path":  "docs/research/REFERENCES.md",
+                                "workstream":  "F/E",
+                                "audit_state":  "PENDING_RECONCILIATION"
+                            },
+                            {
+                                "path":  "infrastructure/prometheus/prometheus.yml",
+                                "workstream":  "F",
+                                "audit_state":  "NOT_YET_REVIEWED"
+                            },
+                            {
+                                "path":  "ml/__init__.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "ml/evaluation/RESULTS.md",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "ml/evaluation/__init__.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "ml/evaluation/results.json",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "ml/features/__init__.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "ml/preprocessing/__init__.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "ml/preprocessing/generate_dataset.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "ml/training/__init__.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "ml/training/train_models.py",
+                                "workstream":  "C",
+                                "audit_state":  "AUDIT_IN_PROGRESS"
+                            },
+                            {
+                                "path":  "network-lab/README.md",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/configurations/access-r1.conf",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/configurations/access-r2.conf",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/configurations/core-r1.conf",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/configurations/core-r2.conf",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/configurations/daemons",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/configurations/edge-r1.conf",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/configurations/hosts/dns_server.py",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/configurations/hosts/keepalive.py",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/configurations/hosts/probe.py",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/configurations/hosts/traffic.py",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/configurations/web/index.html",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/recovery/README.md",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/scenarios/congestion.yaml",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/scenarios/dns-failure.yaml",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/scenarios/high-latency.yaml",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/scenarios/link-failure.yaml",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/scenarios/packet-loss.yaml",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/scripts/collect-evidence.sh",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/scripts/deploy.sh",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/scripts/destroy.sh",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/scripts/inject-fault.sh",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/scripts/recover.sh",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/scripts/verify-recovery.sh",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "network-lab/topologies/netsentinel-lab.clab.yml",
+                                "workstream":  "B",
+                                "audit_state":  "PENDING_AUDIT"
+                            },
+                            {
+                                "path":  "scripts/replay_simulated_telemetry.py",
+                                "workstream":  "F/E",
+                                "audit_state":  "REVIEWED_CREDENTIALS_PROMPT_HARDENED"
+                            },
+                            {
+                                "path":  "scripts/smoke_test.py",
+                                "workstream":  "F/E",
+                                "audit_state":  "REVIEWED_CREDENTIALS_PROMPT_HARDENED"
+                            },
+                            {
+                                "path":  "tests/performance/ml/README.md",
+                                "workstream":  "F",
+                                "audit_state":  "NOT_YET_REVIEWED"
+                            },
+                            {
+                                "path":  "tests/performance/ml/inference_smoke.py",
+                                "workstream":  "F",
+                                "audit_state":  "NOT_YET_REVIEWED"
+                            }
+                        ],
+    "tests":  [
+                  {
+                      "name":  "Frontend Vitest baseline",
+                      "command":  "npm run test -- --run",
+                      "directory":  "apps/web",
+                      "exit_code":  0,
+                      "files_passed":  2,
+                      "tests_passed":  12,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "ML pytest baseline",
+                      "command":  "python -m pytest -q",
+                      "directory":  "repository root",
+                      "exit_code":  1,
+                      "tests_collected":  0,
+                      "reason":  "Initial host Python collection failed because pandas was absent; later isolated ML suite passed 31 tests (see ML bootstrap and tests record). Historical baseline only.",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "Backend focused lifecycle regression",
+                      "command":  "./mvnw.cmd \u0027-Dtest=IncidentStatusTest,IncidentServiceEvidenceTest\u0027 test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_passed":  5,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "reported_by":  "backend workstream",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "Compose configuration validation",
+                      "command":  "docker compose --profile core config -q",
+                      "exit_code":  0,
+                      "environment":  "temporary non-production validation values only",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "Backend full suite",
+                      "command":  ".\\mvnw.cmd test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_passed":  57,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "notes":  "Final full current-code run on JDK 21 at 2026-12-11 14:19?14:23 IST: 57 tests, 0 failures/errors/skips, exit 0. Neo4j 5.26 Testcontainers passed. Application context reports ClickHouse initialization deferred because the pre-existing service credentials do not match; ClickHouse persistence is not verified.",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "Frontend suite before stream resync follow-up",
+                      "command":  "npm run test -- --run",
+                      "directory":  "apps/web",
+                      "exit_code":  0,
+                      "files_passed":  8,
+                      "tests_passed":  23,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Web slice with branded route-not-found state: 8 files, 23 tests; production build passed and transformed 2,842 modules."
+                  },
+                  {
+                      "name":  "Frontend production build before stream resync follow-up",
+                      "command":  "npm run build",
+                      "directory":  "apps/web",
+                      "exit_code":  0,
+                      "failures":  0,
+                      "errors":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "skips":  0,
+                      "notes":  "Latest npm run build passed after skip-link/accessibility label changes; Vite transformed 2,842 modules."
+                  },
+                  {
+                      "name":  "ML bootstrap and tests",
+                      "command":  "python ml/training/prepare_artifacts.py; python -m pytest -q apps/ml-service/tests",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "artifacts":  "280 SIMULATED_OFFLINE episodes; manifest generated locally",
+                      "tests_passed":  35,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "warnings":  1,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Current source suite: 35 passed; one remaining Starlette test-client deprecation warning. No retraining or evaluation metric changes. Current source image has not been rebuilt."
+                  },
+                  {
+                      "name":  "Lab probe tests",
+                      "command":  "python -m unittest discover -s network-lab/tests -v",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "tests_passed":  4,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "Compose configuration after required password change",
+                      "command":  "docker compose --profile core config -q",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "environment":  "temporary random validation-only values",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "Replay/smoke script syntax and diff whitespace",
+                      "command":  "python -m py_compile scripts/replay_simulated_telemetry.py scripts/smoke_test.py; git diff --check",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "Backend lifecycle/session/recovery targeted tests (included in full suite)",
+                      "command":  "./mvnw.cmd -Dtest=AuthSessionLifecycleTest,RecoveryServiceCapabilitiesTest,AppPropertiesBindingTest test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_passed":  7,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "Final ML Docker image build",
+                      "command":  "docker compose --profile core build ml-service",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "image":  "netsentinel-ml-service",
+                      "image_id":  "sha256:f6e389268a2b31a2af1ed1b9d41cb4ecfa799524e0ee3a894c41ae29879b2143",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "ML container HTTP inference smoke",
+                      "command":  "docker run local loopback smoke; GET ready/models; POST predict/anomaly/explain; malformed feature; POST train",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "results":  {
+                                      "readiness":  "ready",
+                                      "models":  4,
+                                      "predict":  "healthy",
+                                      "invalid_feature_http":  422,
+                                      "training_http":  403
+                                  },
+                      "input_provenance":  "one synthetic smoke request; not telemetry/live evidence",
+                      "container_cleanup":  "temporary container stopped and removed; no volume",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "WSL Docker integration check",
+                      "command":  "wsl -d Ubuntu -- docker version",
+                      "directory":  "Windows host",
+                      "exit_code":  1,
+                      "result":  "Docker Desktop integration not enabled in Ubuntu; Containerlab is present",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "Frontend recovery/theme regression suite",
+                      "command":  "npm run test -- --run",
+                      "directory":  "apps/web",
+                      "exit_code":  0,
+                      "files_passed":  2,
+                      "tests_passed":  3,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "Neo4j topology seed observed-state regression",
+                      "command":  ".\\mvnw.cmd -Dtest=GraphInitializerTopologySeedTest test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_passed":  1,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Neo4j 5.26 Testcontainers: forced a second declared topology seed and verified collector/probe observed state, mode, and source survived for device, interface, link, service, and routing peer."
+                  },
+                  {
+                      "name":  "Final Nginx public-route smoke",
+                      "command":  "docker exec netsentinel-review-web-20261211 nginx -t; HTTP GET /, /login, /healthz; GET /ml/api/v1/ready; capture Edge screenshots",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "results":  {
+                                      "nginx_config":  "valid",
+                                      "root_http":  200,
+                                      "login_http":  200,
+                                      "healthz_http":  200,
+                                      "ml_proxy_http":  404,
+                                      "headers":  "CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy present",
+                                      "screenshots":  6
+                                  },
+                      "evidence":  "docs/qa/evidence/2026-12-11-web/README.md and screenshots/nginx-final-*",
+                      "notes":  "Current-source image rebuilt with apps/web context; nginx -t and /, /login, /healthz 200; /ml/api/v1/ready 404. Loopback review container used a placeholder backend DNS entry only to let Nginx start; API backend was absent. Captured and visually inspected current landing at 1440/390/320 and login at 1440; prior 360/login-unavailable screenshots are from an earlier build.",
+                      "image_id":  "sha256:f5295f68ebcc1bffc62b7f995fe9cbbd60e465c42189e06187d315a0190465c4",
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0
+                  },
+                  {
+                      "name":  "Compose missing-secret negative check",
+                      "command":  "docker compose --profile core config -q with NEO4J_PASSWORD and CLICKHOUSE_PASSWORD unset",
+                      "directory":  "repository root",
+                      "exit_code":  1,
+                      "expected":  "configuration rejected with both required values reported missing",
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Expected negative configuration check. No containers were started."
+                  },
+                  {
+                      "name":  "GitHub Actions workflow YAML and pinned references",
+                      "command":  "Python PyYAML safe_load plus validation of four jobs and 40-character action SHAs",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "jobs":  4,
+                      "immutable_action_refs":  7,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  ".github/workflows/ci.yml",
+                      "notes":  "Local source validation only; no remote GitHub Actions run."
+                  },
+                  {
+                      "name":  "npm production dependency audit",
+                      "command":  "npm audit --omit=dev --audit-level=high",
+                      "directory":  "apps/web",
+                      "exit_code":  0,
+                      "vulnerabilities":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Only production npm dependency tree was audited; this is not a full repository vulnerability scan."
+                  },
+                  {
+                      "name":  "Backend telemetry pagination focused tests",
+                      "command":  ".\\mvnw.cmd -Dtest=TelemetryPaginationTest test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_passed":  4,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Validates page/size bounds, filters, SQL stable ordering and OFFSET behavior at focused contract level; no disposable ClickHouse execution."
+                  },
+                  {
+                      "name":  "Final ML image rebuild after request hardening",
+                      "command":  "docker build --file apps/ml-service/Dockerfile --tag netsentinel-ml-service:release-review .",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "image_id":  "sha256:cf3c3df27426df28b2b54e90664ba5518fc9435005faaf8be5570552d1f49a2d",
+                      "runtime_user":  "app",
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Rebuilt after ML request-bound and concurrency changes; deterministic bootstrap reports 280 SIMULATED_OFFLINE episodes. No model quality/generalization claim."
+                  },
+                  {
+                      "name":  "Final ML container request-bound smoke",
+                      "command":  "temporary release-review ML container: GET ready/models; POST predict/anomaly/explain, malformed percentage, oversized body, train",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "results":  {
+                                      "readiness":  200,
+                                      "models":  4,
+                                      "predict":  200,
+                                      "anomaly":  200,
+                                      "explain":  200,
+                                      "invalid_feature":  422,
+                                      "validation_echo_redacted":  true,
+                                      "oversized_body":  413,
+                                      "training_disabled":  403
+                                  },
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "container_cleanup":  "temporary container stopped and removed without a volume",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "First immediate combined attempt had a RemoteDisconnected at prediction and its container was removed before logs were retained; a subsequent isolated run after container startup passed readiness, all four model routes, validation redaction, body bound and training denial. Cause of first transient is unconfirmed."
+                  },
+                  {
+                      "name":  "Ingestion attribute tree bounds focused tests",
+                      "command":  ".\\mvnw.cmd \u0027-Dtest=IngestionRequestTest\u0027 test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_passed":  7,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Latest focused IngestionRequestTest: 7 passed. Covers oversized map/list rejection before enqueue, depth/node/text/finite bounds, correlation ID length and measurement finite/range validation."
+                  },
+                  {
+                      "name":  "Frontend production build interim failure",
+                      "command":  "npm run build",
+                      "directory":  "apps/web",
+                      "exit_code":  1,
+                      "failures":  0,
+                      "errors":  1,
+                      "skips":  0,
+                      "reason":  "TypeScript TS6196 unused IncidentSummary import after query failure fallback removal; import removed, final build subsequently passed.",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "Web Docker build wrong-context attempt",
+                      "command":  "docker build --file apps/web/Dockerfile --tag netsentinel-web:release-review .",
+                      "directory":  "repository root",
+                      "exit_code":  1,
+                      "failures":  0,
+                      "errors":  1,
+                      "skips":  0,
+                      "reason":  "Incorrect Docker build context omitted nginx.conf. Re-run with context apps/web passed and rebuilt current image.",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md"
+                  },
+                  {
+                      "name":  "Current Nginx image rebuild and static routes",
+                      "command":  "docker build --file apps/web/Dockerfile --tag netsentinel-web:release-review apps/web; docker run isolated loopback review; nginx -t; request static routes",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "image_id":  "sha256:f5295f68ebcc1bffc62b7f995fe9cbbd60e465c42189e06187d315a0190465c4",
+                      "routes":  {
+                                     "/":  200,
+                                     "/login":  200,
+                                     "/healthz":  200,
+                                     "/ml/api/v1/ready":  404
+                                 },
+                      "screenshots":  [
+                                          "docs/qa/evidence/2026-12-11-web/screenshots/nginx-current-home-1440x1000.png",
+                                          "docs/qa/evidence/2026-12-11-web/screenshots/nginx-current-home-320x844.png",
+                                          "docs/qa/evidence/2026-12-11-web/screenshots/nginx-current-home-390x844.png",
+                                          "docs/qa/evidence/2026-12-11-web/screenshots/nginx-current-login-1440x1000.png"
+                                      ],
+                      "container_cleanup":  "The named loopback-only review container was stopped and removed; no volumes used.",
+                      "evidence":  "docs/qa/evidence/2026-12-11-web/README.md",
+                      "notes":  "Backend was absent; a placeholder backend hostname only allowed Nginx startup. No authenticated API/browser flow was verified."
+                  },
+                  {
+                      "name":  "Final backend full suite after access/input fixes",
+                      "command":  ".\\mvnw.cmd test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_passed":  57,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "jdk":  "21.0.13",
+                      "neo4j":  "5.26 Testcontainers",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Final full current-code run on JDK 21 at 2026-12-11 14:19?14:23 IST: 57 tests, 0 failures/errors/skips, exit 0. Neo4j 5.26 Testcontainers passed. Application context reports ClickHouse initialization deferred because the pre-existing service credentials do not match; ClickHouse persistence is not verified."
+                  },
+                  {
+                      "name":  "Final full ML test suite after hardening",
+                      "command":  ".venv\\Scripts\\python.exe -m pytest -q tests",
+                      "directory":  "apps/ml-service",
+                      "exit_code":  0,
+                      "tests_passed":  35,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "warnings":  5,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Current code; 5 existing deprecation warnings, no retraining."
+                  },
+                  {
+                      "name":  "Telemetry SSE privacy notification focused test",
+                      "command":  ".\\mvnw.cmd \u0027-Dtest=TelemetryPrivacyNotificationTest\u0027 test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_passed":  1,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Asserts minimal telemetry.event envelope excludes raw message, attributes and source identity; broader SSE role/replay/reconnect behavior remains open."
+                  },
+                  {
+                      "name":  "Previous loopback web preview before resync banner",
+                      "command":  "docker run netsentinel-web:release-review with 127.0.0.1:25181, 128 MiB memory cap; nginx -t; request static routes",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "routes":  {
+                                     "/":  200,
+                                     "/login":  200,
+                                     "/healthz":  200,
+                                     "/ml/api/v1/ready":  404
+                                 },
+                      "image_id":  "sha256:f5295f68ebcc1bffc62b7f995fe9cbbd60e465c42189e06187d315a0190465c4",
+                      "container":  "netsentinel-preview-web",
+                      "evidence":  "docs/qa/evidence/2026-12-11-runtime/current-review-nginx-routes.txt",
+                      "notes":  "Restarted existing loopback-only review container, no volumes. Static Nginx routes only; backend absent."
+                  },
+                  {
+                      "name":  "Telemetry deterministic retry identity focused tests",
+                      "command":  ".\\mvnw.cmd \u0027-Dtest=TelemetryDeterministicEventIdTest\u0027 test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_passed":  3,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Also included in final full backend suite: stable hash when ID omitted across generated timestamps and attribute order, source separation, and caller-ID preservation."
+                  },
+                  {
+                      "name":  "Final auth lifecycle regression",
+                      "command":  ".\\mvnw.cmd -Dtest=AuthSessionLifecycleTest test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_passed":  3,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Disabled account now verifies generic 401 without disclosing account identity; included in the 57-test full run."
+                  },
+                  {
+                      "name":  "Latest full backend suite with both database Testcontainers",
+                      "command":  ".\\mvnw.cmd test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_passed":  61,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "jdk":  "21.0.13",
+                      "neo4j":  "5.26 Testcontainers",
+                      "clickhouse":  "25.8 Testcontainers; schema initializer created 11 statements and normalized_events existence verified",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md; apps/backend/target/surefire-reports"
+                  },
+                  {
+                      "name":  "SSE replay cursor ordering and resync regression",
+                      "command":  ".\\mvnw.cmd -Dtest=EventStreamServiceTest test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_passed":  3,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Replay is ordered; gap/backlog yields only stream.resync and no older event IDs after cursor advancement."
+                  },
+                  {
+                      "name":  "Read-only runtime service probes",
+                      "command":  "Python urllib GET web/backend/ML/ClickHouse plus unauthenticated topology; read-only",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/qa/evidence/2026-12-11-runtime/read-only-probes.txt",
+                      "notes":  "Already-running Compose services use images created 2026-12-05, not the current source. Web 200, backend actuator 200 UP, ML readiness 200, ClickHouse ping 200, unauthenticated topology 401."
+                  },
+                  {
+                      "name":  "Latest frontend suite with stream resync UX",
+                      "command":  "npm run test -- --run",
+                      "directory":  "apps/web",
+                      "exit_code":  0,
+                      "files_passed":  10,
+                      "tests_passed":  25,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Includes fake EventSource resync-state test and accessible global reload banner test; these are UI/component edge tests, not browser E2E."
+                  },
+                  {
+                      "name":  "Latest frontend production build",
+                      "command":  "npm run build",
+                      "directory":  "apps/web",
+                      "exit_code":  0,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "TypeScript build and Vite production bundle passed after stream resync UX."
+                  },
+                  {
+                      "name":  "Current-source web image build",
+                      "command":  "docker build --file Dockerfile --tag netsentinel-web:release-review-current .",
+                      "directory":  "apps/web",
+                      "exit_code":  0,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "image_digest":  "sha256:beaf5abe69e7209a192f96c0f510439859fd90b2e9cf5d4a0829df8e55bb959a",
+                      "evidence":  "docs/qa/evidence/2026-12-11-runtime/current-source-nginx-routes.txt",
+                      "notes":  "Pinned Node 24 and Nginx digests from Dockerfiles; build succeeded on 2026-12-11. One initial isolated server startup failed because nginx could not resolve the absent backend; test container was removed and restarted with a loopback placeholder hostname, with no backend attached."
+                  },
+                  {
+                      "name":  "Current-source loopback Nginx routes",
+                      "command":  "docker exec netsentinel-preview-web-current nginx -t; read-only route probes",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "routes":  {
+                                     "/":  200,
+                                     "/login":  200,
+                                     "/healthz":  200,
+                                     "/ml/api/v1/ready":  404
+                                 },
+                      "container":  "netsentinel-preview-web-current",
+                      "port":  "127.0.0.1:25182",
+                      "memory_limit_mib":  128,
+                      "image_digest":  "sha256:beaf5abe69e7209a192f96c0f510439859fd90b2e9cf5d4a0829df8e55bb959a",
+                      "evidence":  "docs/qa/evidence/2026-12-11-runtime/current-source-nginx-routes.txt",
+                      "notes":  "No API backend attached; login does not authenticate. Loopback-only review container, no volumes."
+                  },
+                  {
+                      "name":  "Backend full suite with isolated databases",
+                      "command":  "$env:JAVA_HOME=\u0027C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\u0027; .\\mvnw.cmd test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_run":  65,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "java":  "Temurin 21.0.13.1",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Neo4j 5.26 and ClickHouse 25.8 Testcontainers ran. Includes TelemetryService ingestion persisted to raw_logs and normalized_events with server-derived REPLAY provenance and redaction. This full run preceded the final recovery-verification guard; that guard has a separate focused run."
+                  },
+                  {
+                      "name":  "Recovery verification fail-closed regression",
+                      "command":  "$env:JAVA_HOME=\u0027C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\u0027; .\\mvnw.cmd \u0027-Dtest=RecoveryServiceCapabilitiesTest\u0027 test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_run":  4,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "java":  "Temurin 21.0.13.1",
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Existing EXECUTED records cannot be marked verified using generic probe history while no scoped adapter and scenario-specific verifier are registered."
+                  },
+                  {
+                      "name":  "ML full suite after artifact schema and file permission guards",
+                      "command":  ".venv\\Scripts\\python.exe -m pytest -q tests",
+                      "directory":  "apps/ml-service",
+                      "exit_code":  0,
+                      "tests_run":  38,
+                      "passed":  38,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "warnings":  1,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "One existing Starlette/AnyIO test-client deprecation warning. Includes rehashed incompatible metadata rejected before joblib load and Dockerfile artifact permission contract; no image rebuild."
+                  },
+                  {
+                      "name":  "Current-source web image rebuild and static routes",
+                      "command":  "docker build --file Dockerfile --tag netsentinel-web:release-review-current .; nginx -t; GET /, /login, /healthz, /ml/api/v1/ready",
+                      "directory":  "apps/web",
+                      "exit_code":  0,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "routes":  {
+                                     "/":  200,
+                                     "/login":  200,
+                                     "/healthz":  200,
+                                     "/ml/api/v1/ready":  404
+                                 },
+                      "container":  "netsentinel-preview-web-final",
+                      "port":  "127.0.0.1:25183",
+                      "memory_limit_mib":  128,
+                      "image_digest":  "sha256:af168c52252e372e9c9e32f14d4a435b6ace3a96f5fb30c94188c6b8ccaad8d2",
+                      "evidence":  "docs/qa/evidence/2026-12-11-runtime/current-source-nginx-routes-2026-12-11.txt",
+                      "notes":  "Loopback-only current-source static review; no API backend and no login authentication."
+                  },
+                  {
+                      "name":  "Workflow and issue-form correction",
+                      "command":  "Local YAML parse and source review",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "CI invokes non-executable Maven wrapper through bash; issue forms no longer assume a missing triage label. Remote GitHub workflow and dashboard remain unchanged."
+                  },
+                  {
+                      "name":  "Initial telemetry integration test compile attempt",
+                      "command":  ".\\mvnw.cmd \u0027-Dtest=NetSentinelBackendApplicationTests\u0027 test",
+                      "directory":  "apps/backend",
+                      "exit_code":  1,
+                      "tests_run":  0,
+                      "failures":  0,
+                      "errors":  1,
+                      "skips":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Compile failed because the new test omitted import for telemetry.IngestionRequest; import was added and JDK 21 full suite plus the same three integration tests passed."
+                  },
+                  {
+                      "name":  "Web vulnerability audit including development dependencies",
+                      "command":  "npm audit --audit-level=high",
+                      "directory":  "apps/web",
+                      "exit_code":  0,
+                      "vulnerabilities":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Current npm lockfile; Node/npm versions recorded in environment. This does not audit Maven/Python dependencies or container images."
+                  },
+                  {
+                      "name":  "Local workflow and issue-form YAML syntax",
+                      "command":  "python YAML safe_load over CI workflow and 3 issue-template YAML files",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "files_checked":  4,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "Syntax parse only; no actionlint/GitHub schema validation and no remote workflow execution."
+                  },
+                  {
+                      "name":  "Current-source Edge screenshots",
+                      "command":  "playwright screenshot --channel msedge --wait-for-selector h1/input --full-page --viewport-size ...",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "pages":  4,
+                      "evidence":  "docs/qa/evidence/2026-12-11-web/README.md",
+                      "notes":  "Public landing at 1440x1000, 390x844 and 320x844 plus login at 1440x1000; images were visually inspected. No authenticated route."
+                  },
+                  {
+                      "name":  "Playwright default Chromium executable lookup",
+                      "command":  "playwright screenshot (default chromium) against current loopback preview",
+                      "directory":  "repository root",
+                      "exit_code":  1,
+                      "tests_run":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "The Playwright Chromium headless executable is not installed in this environment. Retried successfully with installed Microsoft Edge channel; no claim of Chromium coverage."
+                  },
+                  {
+                      "name":  "Playwright Python API interaction smoke attempt",
+                      "command":  "Python Playwright API import and mobile menu interaction",
+                      "directory":  "repository root",
+                      "exit_code":  1,
+                      "tests_run":  0,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "notes":  "The active Python interpreter lacks the playwright module. Browser interaction is covered by frontend component tests only; no manual browser interaction result is claimed."
+                  },
+                  {
+                      "name":  "Containerlab deployment dry run after isolation and digest fixes",
+                      "command":  "wsl -d Ubuntu -- containerlab deploy --dry-run -t /mnt/c/Users/karka/COMPUTER-NETWORK-PROJECT/network-lab/topologies/netsentinel-lab.clab.yml",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "tests_run":  0,
+                      "evidence":  "docs/qa/evidence/2026-12-11-runtime/containerlab-preflight.txt",
+                      "notes":  "Containerlab 0.83.0 parsed the pinned topology and printed a deploy plan. Dry-run applied no changes and started no containers."
+                  },
+                  {
+                      "name":  "Network lab unit and isolation tests",
+                      "command":  "python -m unittest discover -s network-lab/tests -v",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "tests_run":  6,
+                      "passed":  6,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "evidence":  "docs/qa/evidence/2026-12-11-runtime/containerlab-preflight.txt",
+                      "notes":  "Four probe behavior tests plus management egress/subnet/digest and non-reconfigure script contract tests."
+                  },
+                  {
+                      "name":  "Network lab shell syntax",
+                      "command":  "bash -n deploy.sh destroy.sh inject-fault.sh recover.sh verify-recovery.sh collect-evidence.sh",
+                      "directory":  "network-lab/scripts under Ubuntu WSL",
+                      "exit_code":  0,
+                      "tests_run":  0,
+                      "evidence":  "docs/qa/evidence/2026-12-11-runtime/containerlab-preflight.txt",
+                      "notes":  "No scripts executed; syntax checks only."
+                  },
+                  {
+                      "name":  "Unsupported FRR Docker Hub tag lookup",
+                      "command":  "wsl -d Ubuntu -- docker pull frrouting/frr:v9.1.0",
+                      "directory":  "Ubuntu WSL via Docker Desktop engine",
+                      "exit_code":  1,
+                      "tests_run":  0,
+                      "failures":  1,
+                      "evidence":  "docs/qa/evidence/2026-12-11-runtime/containerlab-preflight.txt",
+                      "notes":  "Registry returned manifest not found. Official FRR guidance directs release images to Quay; topology corrected to quay.io/frrouting/frr:9.1.0 and that tag was pulled successfully."
+                  },
+                  {
+                      "name":  "Pinned lab image pulls and digest inspection",
+                      "command":  "docker pull quay.io/frrouting/frr:9.1.0; docker pull python:3.12-alpine; docker image inspect",
+                      "directory":  "Ubuntu WSL via Docker Desktop Engine",
+                      "exit_code":  0,
+                      "tests_run":  0,
+                      "evidence":  "docs/qa/evidence/2026-12-11-runtime/containerlab-preflight.txt",
+                      "notes":  "FRR resolved to sha256:f310c2ebb3827fa03b9674ee05e70a7d5eef2123bcc3b475eb2ef14dafcb52b4; Python resolved to sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612. Images are cached in Desktop engine only; no lab containers were started."
+                  },
+                  {
+                      "name":  "Focused HTTP session revalidation",
+                      "command":  "apps/backend/.\\mvnw.cmd -Dtest=AuthSessionLifecycleTest test (Temurin JDK 21)",
+                      "passed":  5,
+                      "failures":  0,
+                      "errors":  0,
+                      "skipped":  0,
+                      "exit_code":  0,
+                      "status":  "PASS",
+                      "scope":  "existing session role downgrade and disabled-account invalidation; full backend suite subsequently passed with 65 tests after this change",
+                      "evidence_path":  "docs/qa/evidence/2026-12-11-backend-auth-session.txt"
+                  },
+                  {
+                      "name":  "Frontend mobile/a11y focused browser recheck",
+                      "command":  "web agent: npm run test -- --run; npm run build; Playwright/CDP capture.mjs (production Vite preview, Edge)",
+                      "passed":  25,
+                      "files":  10,
+                      "failures":  0,
+                      "errors":  0,
+                      "skipped":  0,
+                      "exit_code":  0,
+                      "build_exit_code":  0,
+                      "status":  "PASS for stated scope",
+                      "scope":  "home/login at 320/360/390; no horizontal overflow; 44px menu links; focus/Tab/Escape return; reduced-motion computed timing and scroll behavior",
+                      "evidence_path":  "apps/web/qa-evidence/mobile-2026-12-11/"
+                  },
+                  {
+                      "name":  "ML grouped-split and evaluation-validity suites",
+                      "command":  "apps/ml-service/.venv/Scripts/python.exe -m pytest -q (focused 35-test set and full suite)",
+                      "focused_passed":  35,
+                      "full_passed":  47,
+                      "warnings":  1,
+                      "failures":  0,
+                      "errors":  0,
+                      "skipped":  0,
+                      "focused_exit_code":  0,
+                      "full_exit_code":  0,
+                      "status":  "PASS for tests; benchmark validity BLOCKED",
+                      "scope":  "group-disjoint splits; legacy split rejection; API validity invalid/limited/unknown; five families/class gives undersized held-out data; no retraining/evaluation/artifact refresh",
+                      "evidence_path":  "docs/qa/evidence/2026-12-11-ml-grouped-eval.txt"
+                  },
+                  {
+                      "name":  "Frontend full suite with benchmark metric suppression",
+                      "command":  "apps/web: npm run test -- --run; npm run build",
+                      "passed":  28,
+                      "files":  11,
+                      "failures":  0,
+                      "errors":  0,
+                      "skipped":  0,
+                      "exit_code":  0,
+                      "build_exit_code":  0,
+                      "status":  "PASS",
+                      "scope":  "production build after frontend consumes per-model evaluation_validity object; MetricsPage suppresses unless status valid and benchmark_usable true"
+                  },
+                  {
+                      "name":  "ModelsPage validity mock first attempt",
+                      "command":  "apps/web: npm run test -- --run src/test/models-evaluation.test.tsx",
+                      "passed":  2,
+                      "failures":  1,
+                      "errors":  0,
+                      "skipped":  0,
+                      "exit_code":  1,
+                      "status":  "FAIL then corrected",
+                      "detail":  "Initial fixture used the wrong evaluation_validity shape and received the unknown-provenance state; fixture was aligned to the API object schema. Focused 3-test rerun passed, followed by full 28-test suite and production build passing."
+                  },
+                  {
+                      "name":  "Backend full suite after session filter",
+                      "command":  "apps/backend: .\\mvnw.cmd test (MAVEN_OPTS=-Xmx768m)",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_run":  65,
+                      "tests_passed":  65,
+                      "failures":  0,
+                      "errors":  0,
+                      "skips":  0,
+                      "jdk":  "Temurin 21.0.13.1",
+                      "neo4j":  "5.26 Testcontainers",
+                      "clickhouse":  "25.8 Testcontainers",
+                      "evidence":  "docs/qa/evidence/2026-12-11-backend-auth-session.txt",
+                      "notes":  "Full suite completed after AccountSessionRevalidationFilter change; SSE open-stream revocation remains unimplemented/unverified."
+                  },
+                  {
+                      "name":  "Backend full suite after authorization error mapping",
+                      "command":  "apps/backend: .\\mvnw.cmd test",
+                      "directory":  "apps/backend",
+                      "exit_code":  0,
+                      "tests_run":  66,
+                      "passed":  66,
+                      "failures":  0,
+                      "errors":  0,
+                      "skipped":  0,
+                      "jdk":  "Temurin 21.0.13.1",
+                      "neo4j":  "5.26 Testcontainers",
+                      "clickhouse":  "25.8 Testcontainers",
+                      "evidence":  "apps/backend/target/surefire-reports (ignored local reports); docs/planning/RELEASE_EXECUTION.md",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "Current-source isolated Compose E2E",
+                      "command":  "scripts/local-e2e-smoke.ps1 (current-source Compose project)",
+                      "directory":  "repository root",
+                      "exit_code":  0,
+                      "passed":  1,
+                      "failures":  0,
+                      "errors":  0,
+                      "skipped":  0,
+                      "evidence":  "docs/qa/evidence/2026-12-12-compose-e2e/compose-e2e.json",
+                      "status":  "PASS",
+                      "notes":  "Authenticated REPLAY ingest/readback in ClickHouse, role/CSRF denials, Neo4j topology, ML ready/inference unknown, backend restart persistence. Live lab and SSE browser delivery not run."
+                  },
+                  {
+                      "name":  "Current bootstrap password API login",
+                      "command":  "PowerShell 5.1 CSRF/session login smoke using ignored local .env",
+                      "exit_code":  0,
+                      "authenticated":  true,
+                      "evidence":  "docs/planning/RELEASE_EXECUTION.md",
+                      "status":  "PASS",
+                      "notes":  "API login verified with the value; owner-reported browser submission remains unverified."
+                  }
+              ],
+    "gates":  [
+                  {
+                      "id":  "G01",
+                      "status":  "PARTIAL",
+                      "reason":  "Tracked baseline inventory exists; key NS defects were reconciled, but not all first-party paths/history and all residual P1 issues are closed."
+                  },
+                  {
+                      "id":  "G02",
+                      "status":  "PARTIAL",
+                      "reason":  "Current-source Compose build/start passed in an isolated project; clean-clone reproduction remains unrun."
+                  },
+                  {
+                      "id":  "G03",
+                      "status":  "PARTIAL",
+                      "reason":  "Backend 66 tests, frontend 28 tests/11 files and build, ML 47 tests; current-source Compose E2E passed replay persistence, CSRF/RBAC denials, ML inference and restart persistence. Live lab and full browser/role suite remain unverified."
+                  },
+                  {
+                      "id":  "G04",
+                      "status":  "PARTIAL",
+                      "reason":  "Source hardening and targeted session/config tests passed; request-time account/role refresh covered by 5 focused tests. Open SSE session revocation, full role matrix, runtime exposure and secret scan remain; a previously committed demo credential still requires owner-coordinated rotation."
+                  },
+                  {
+                      "id":  "G05",
+                      "status":  "PARTIAL",
+                      "reason":  "Authenticated REPLAY ingestion was read back from ClickHouse raw and normalized tables after backend restart. SSE-through-Nginx and browser UI delivery remain unverified."
+                  },
+                  {
+                      "id":  "G06",
+                      "status":  "BLOCKED",
+                      "reason":  "Latest read-only WSL check still resolves Docker to Desktop CLI/socket; no native Ubuntu Engine packages. Owner said they would disable Ubuntu integration, but the check still shows it enabled. 43 Desktop containers present; no lab nodes/scenarios ran."
+                  },
+                  {
+                      "id":  "G07",
+                      "status":  "BLOCKED",
+                      "reason":  "Recovery advertises no supported action until a scoped lab adapter and independent verifier are implemented."
+                  },
+                  {
+                      "id":  "G08",
+                      "status":  "NOT RUN",
+                      "reason":  "Advanced modules remain unverified. ML training rejects legacy template-overlapping split, and UI suppresses historical metrics; no retraining/evaluation occurred because five groups per class leave only 4-8 validation/test samples per class."
+                  },
+                  {
+                      "id":  "G09",
+                      "status":  "PARTIAL",
+                      "reason":  "Public home/login screenshots and mobile checks pass for listed viewports; current-source login/API routes respond on 25180. Authenticated browser sign-in remains unresolved, as do all routes/roles, axe/manual WCAG and Firefox/WebKit."
+                  },
+                  {
+                      "id":  "G10",
+                      "status":  "NOT RUN",
+                      "reason":  "No current performance measurements under declared workload/device conditions."
+                  },
+                  {
+                      "id":  "G11",
+                      "status":  "PARTIAL",
+                      "reason":  "Pinned four-job CI workflow source and local YAML syntax checks exist; npm audit across production and development dependencies found 0 vulnerabilities. Remote CI, broad Maven/Python/action/container scans, SBOM, and backup/restore remain unverified."
+                  },
+                  {
+                      "id":  "G12",
+                      "status":  "PARTIAL",
+                      "reason":  "Reviewed staged diff, current test reports and evidence documented. Direct push is authorized and pending; fresh-clone evidence is absent."
+                  }
+              ],
+    "environment":  {
+                        "os":  "Windows",
+                        "cpu_logical":  12,
+                        "ram_bytes":  16806248448,
+                        "disk_free_bytes":  160855085056,
+                        "docker_engine":  "29.10.1 linux",
+                        "compose":  "5.8.1",
+                        "node":  "24.19.0",
+                        "npm":  "11.17.0",
+                        "python":  "3.13.1",
+                        "jdk21":  "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot",
+                        "java_home":  "C:\\Program Files\\Java\\jdk-25",
+                        "wsl_ubuntu":  "Ubuntu 26.04 LTS, systemd active, Containerlab 0.83.0. Latest check still shows Docker Desktop mounted CLI and socket; no native Docker Engine packages. Owner approved native setup and said they would disable integration, but completion is not confirmed.",
+                        "containerlab_windows_path":  "not found",
+                        "existing_netsentinel_stack":  "running; not modified",
+                        "docker_desktop":  "Windows Docker Desktop Engine 29.10.1. 43 containers at latest read-only check; no existing stack/volume modified. Ubuntu still uses Desktop CLI/socket integration.",
+                        "gitleaks":  "not found on PATH; no Gitleaks scan performed",
+                        "docker_free_memory_observed_bytes":  2200000000,
+                        "docker_free_memory_note":  "Approximately 2.1 GiB available during audit; existing unrelated containers were left untouched; no isolated full Compose project was started.",
+                        "current_web_preview":  "http://127.0.0.1:25183 loopback-only Nginx image sha256:af168c52252e372e9c9e32f14d4a435b6ace3a96f5fb30c94188c6b8ccaad8d2, capped 128 MiB, no volumes/backend; /, /login, /healthz 200; /ml/api/v1/ready 404; static only",
+                        "read_only_runtime_probe_evidence":  "docs/qa/evidence/2026-12-11-runtime/read-only-probes.txt; existing Compose images created 2026-12-05, not current checkout",
+                        "current_source_image":  "netsentinel-web:release-review-current sha256:af168c52252e372e9c9e32f14d4a435b6ace3a96f5fb30c94188c6b8ccaad8d2; loopback review container 127.0.0.1:25183; memory capped at 128 MiB; no volumes",
+                        "npm_audit_high":  "0 vulnerabilities; npm audit --audit-level=high exit 0 on 2026-12-11",
+                        "playwright_browser":  "Microsoft Edge channel available for captures; Playwright bundled Chromium executable absent; default Python lacks playwright module",
+                        "github_remote_review":  "Read-only subagent audit: public main branch reported unprotected and zero workflows; local CI/CODEOWNERS/templates are unpushed; no remote changes made",
+                        "containerlab_preflight":  "Dry-run exit 0; 10-node topology parses; no clab-netsentinel containers or netsentinel-mgmt network. Management subnet changed to 10.255.255.0/24; external access and masquerading disabled; images pinned by digest. Actual deployment waits on native Ubuntu Engine.",
+                        "lab_images":  "quay.io/frrouting/frr:9.1.0@sha256:f310c2ebb3827fa03b9674ee05e70a7d5eef2123bcc3b475eb2ef14dafcb52b4; python:3.12-alpine@sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612; pulled to Desktop engine only",
+                        "docker_wsl_followup_evidence":  "docs/qa/evidence/2026-12-11-runtime/docker-wsl-runtime-followup.txt",
+                        "docker_toggle_state":  "Owner stated they would disable Ubuntu integration; latest read-only probe still shows Desktop CLI/socket at /usr/bin/docker and /var/run/docker.sock, so completion is not verified."
+                    },
+    "latest_checkpoint":  {
+                              "date":  "2026-12-12",
+                              "base":  "163b8e68380536585e2e2a66244750c20563769a",
+                              "branch":  "codex/release-execution",
+                              "staged_change_count":  192,
+                              "commit_pending":  true,
+                              "direct_push_pending":  true,
+                              "remote_main_last_seen":  "163b8e68380536585e2e2a66244750c20563769a",
+                              "live_lab":  "BLOCKED",
+                              "recovery":  "BLOCKED",
+                              "current_web":  "http://localhost:25180/login",
+                              "old_web_port":  "15180 removed",
+                              "ignored_local_env_not_staged":  true,
+                              "verdict":  "PARTIAL / NOT_RELEASE_READY"
+                          }
+}

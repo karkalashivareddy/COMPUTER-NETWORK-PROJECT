@@ -4,16 +4,17 @@ Exercises the public API against a running backend and reports the observed
 values. It never fabricates telemetry: every number printed here was returned
 by the live API at the time of the run.
 
-Usage:
-    python scripts/smoke_test.py --password 'NetSentinel!2026'
-    python scripts/smoke_test.py --password '...' --base-url http://127.0.0.1:18088
+Usage: python scripts/smoke_test.py --email <local-operator-email>
+Set NETSENTINEL_TEST_PASSWORD or enter it at the secure prompt.
 """
 
 from __future__ import annotations
 
 import argparse
+import getpass
 import http.cookiejar
 import json
+import os
 import sys
 import urllib.error
 import urllib.request
@@ -95,12 +96,17 @@ def check_refused(name: str, fn, expected_codes: tuple[int, ...], expected_fragm
 def main() -> int:
     parser = argparse.ArgumentParser(description="NetSentinel authenticated smoke test")
     parser.add_argument("--base-url", default="http://127.0.0.1:18088")
-    parser.add_argument("--email", default="admin@netsentinel.local")
-    parser.add_argument("--password", required=True)
+    parser.add_argument("--email", required=True)
     args = parser.parse_args()
 
+    password = os.environ.get("NETSENTINEL_TEST_PASSWORD")
+    if not password:
+        if not sys.stdin.isatty():
+            parser.error("set NETSENTINEL_TEST_PASSWORD or run interactively for a secure password prompt")
+        password = getpass.getpass("NetSentinel account password: ")
+
     client = Client(args.base_url)
-    client.login(args.email, args.password)
+    client.login(args.email, password)
     print(f"authenticated as {args.email} against {args.base_url}\n")
 
     health = check("system health", lambda: client.get("/api/v1/system/health"))

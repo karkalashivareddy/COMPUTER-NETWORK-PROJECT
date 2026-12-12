@@ -1,0 +1,24 @@
+# Exclude local outputs and private data from repository-root ML image builds.
+.git
+**/.git
+**/node_modules
+**/target
+**/.venv
+**/venv
+**/__pycache__
+**/.pytest_cache
+**/dist
+**/build
+.ml-build-check
+**/.ml-build-check
+apps/ml-service/artifacts/*.joblib
+apps/ml-service/artifacts/*.pkl
+apps/ml-service/artifacts/*.pickle
+apps/ml-service/artifacts/*.tmp
+datasets/samples/generated
+datasets/private
+infrastructure/volumes
+**/*.pcap
+**/*.pcapng
+**/*.dump
+**/*.log

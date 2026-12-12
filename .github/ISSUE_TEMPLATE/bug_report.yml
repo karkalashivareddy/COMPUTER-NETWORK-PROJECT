@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a reproducible product or engineering defect.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Do not include credentials, private telemetry, customer data, or unredacted logs.
+        Report security vulnerabilities using the private process in SECURITY.md.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Observed behavior
+      description: What happened, including the affected route or API when known?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Include safe, bounded steps and clearly identify replay versus live mode.
+      placeholder: "1. ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Operating mode
+      options:
+        - Not applicable
+        - Replay
+        - Simulated offline
+        - Offline
+        - Degraded
+        - Live isolated lab
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version
+      description: Include the commit SHA when available.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, browser, runtime versions, and relevant service versions. Redact hostnames and identifiers if needed.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted evidence
+      description: Add minimal screenshots or logs after removing secrets and personal/network identifiers.

@@ -1,0 +1,13 @@
+﻿Containerlab preflight — 2026-12-11
+Repository HEAD: 163b8e68380536585e2e2a66244750c20563769a (working tree uncommitted)
+Host: Windows + Ubuntu WSL; user has enabled Docker Desktop integration for Ubuntu.
+WSL Docker: docker version reports Docker Desktop Engine 29.10.1, Linux/amd64.
+Containerlab: 0.83.0.
+Topology visibility: /mnt/c/Users/karka/COMPUTER-NETWORK-PROJECT/network-lab/topologies/netsentinel-lab.clab.yml exists.
+Containerlab command: containerlab deploy --dry-run -t <topology>; exit 0, plan says deploy lab netsentinel-lab. No changes applied.
+Existing lab resources: no containers named clab-netsentinel* and no docker network named netsentinel-mgmt observed during preflight.
+Subnet audit: initial 172.31.255.0/24 overlapped existing cloudresilience_mongo_host 172.31.0.0/16. Changed to 10.255.255.0/24; observed Docker subnets and WSL routes had no overlap.
+Isolation: topology sets external-access=false and com.docker.network.bridge.enable_ip_masquerade=false. Six lab tests passed; all six shell scripts passed bash -n.
+Images fetched into Docker Desktop engine only: quay.io/frrouting/frr:9.1.0 digest sha256:f310c2ebb3827fa03b9674ee05e70a7d5eef2123bcc3b475eb2ef14dafcb52b4; python:3.12-alpine digest sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612.
+Blocker: official Containerlab Windows guide says not to use Docker Desktop WSL integration for the target lab distro; Containerlab needs a Linux Docker Engine alongside it for host-side link operations. No lab nodes were started. Owner approval requested to install/start a separate Ubuntu WSL Docker Engine and disable Desktop integration for Ubuntu only. Existing Docker Desktop containers and volumes were left untouched.
+Research: https://containerlab.dev/windows/ and https://containerlab.dev/manual/network/ (accessed 2026-12-11).

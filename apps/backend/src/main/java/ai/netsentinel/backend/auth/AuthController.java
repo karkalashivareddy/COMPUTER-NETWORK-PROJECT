@@ -2,12 +2,17 @@ package ai.netsentinel.backend.auth;
 
 import java.security.Principal;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.AccountExpiredException;
+import org.springframework.security.authentication.CredentialsExpiredException;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.authentication.LockedException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
@@ -56,14 +61,15 @@ public class AuthController {
     @PostMapping("/login")
     ResponseEntity<SessionResponse> login(@Valid @RequestBody LoginRequest body,
             HttpServletRequest request, HttpServletResponse response) {
-        String key = body.email().toLowerCase() + "|" + request.getRemoteAddr();
+        String normalizedEmail = body.email().toLowerCase(Locale.ROOT);
+        String key = normalizedEmail + "|" + request.getRemoteAddr();
         if (!rateLimiter.allow(key)) {
             return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
                     .body(new SessionResponse(false, null, null, List.of(), "Too many attempts. Try again later."));
         }
         try {
             Authentication authentication = authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(body.email().toLowerCase(), body.password()));
+                    new UsernamePasswordAuthenticationToken(normalizedEmail, body.password()));
             SecurityContext context = SecurityContextHolder.createEmptyContext();
             context.setAuthentication(authentication);
             SecurityContextHolder.setContext(context);
@@ -72,8 +78,8 @@ public class AuthController {
             securityContextRepository.saveContext(context, request, response);
             rateLimiter.clear(key);
             return ResponseEntity.ok(session(authentication));
-        } catch (BadCredentialsException ex) {
-            rateLimiter.recordFailure(key);
+        } catch (BadCredentialsException | AccountExpiredException | CredentialsExpiredException | DisabledException
+                | LockedException ex) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(new SessionResponse(false, null, null, List.of(), "Invalid email or password."));
         }

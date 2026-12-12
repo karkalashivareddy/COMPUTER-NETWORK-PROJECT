@@ -196,7 +196,7 @@ public class TopologyRepository {
                 RETURN c ORDER BY c.capturedAt DESC
                 """).bind(deviceId).to("id").fetch().all().stream().map(row -> {
                     Node c = (Node) row.get("c");
-                    return new TopologyDtos.ConfigurationView(text(c, "id"), text(c, "version"), instant(c, "capturedAt"),
+                    return configurationView(text(c, "id"), text(c, "version"), instant(c, "capturedAt"),
                             text(c, "content"), bool(c, "redacted"), text(c, "sha256"));
                 }).toList();
     }
@@ -206,9 +206,17 @@ public class TopologyRepository {
                 MATCH (c:ConfigurationSnapshot {id:$id}) RETURN c
                 """).bind(id).to("id").fetch().one().map(row -> {
                     Node c = (Node) row.get("c");
-                    return new TopologyDtos.ConfigurationView(text(c, "id"), text(c, "version"), instant(c, "capturedAt"),
+                    return configurationView(text(c, "id"), text(c, "version"), instant(c, "capturedAt"),
                             text(c, "content"), bool(c, "redacted"), text(c, "sha256"));
                 });
+    }
+
+    static TopologyDtos.ConfigurationView configurationView(String id, String version, Instant capturedAt,
+            String content, boolean alreadyRedacted, String sha256) {
+        ai.netsentinel.backend.telemetry.SyslogParser.Redacted safe = ai.netsentinel.backend.telemetry.SyslogParser
+                .redact(content);
+        return new TopologyDtos.ConfigurationView(id, version, capturedAt, safe.value(),
+                alreadyRedacted || safe.changed(), sha256);
     }
 
     public List<TopologyDtos.PathView> paths(String sourceId, String targetId, int maxPaths) {

@@ -1,0 +1,43 @@
+﻿NetSentinel release execution — Docker/WSL follow-up
+Date: 2026-12-11 18:26 IST
+Repository base/current HEAD: 163b8e68380536585e2e2a66244750c20563769a (working tree dirty)
+Branch: codex/release-execution
+
+Read-only commands and observations:
+- `docker ps -q | Measure-Object | Select-Object -ExpandProperty Count`: 42, exit 0.
+- `docker ps --format '{{.Names}} {{.Status}}'`: 42 running/restarting entries; no commands sent to these containers.
+- `wsl -d Ubuntu -- cat /etc/os-release`: Ubuntu 26.04 LTS, exit 0.
+- `wsl -d Ubuntu -- which docker`: /usr/bin/docker, exit 0.
+- `wsl -d Ubuntu -- readlink -f /usr/bin/docker`: /mnt/wsl/docker-desktop/cli-tools/usr/bin/docker, exit 0.
+- `wsl -d Ubuntu -- ls -l /var/run/docker.sock`: Desktop integration socket, exit 0.
+- `wsl -d Ubuntu -- systemctl is-system-running`: running, exit 0.
+- `wsl -d Ubuntu -- dpkg-query -W docker.io docker-ce docker-ce-cli containerd.io docker-compose-plugin`: no matching Engine packages; dpkg-query returned no package records.
+- `wsl -d Ubuntu -- cat /etc/wsl.conf`: systemd=true; default user shiva.
+- Docker Desktop CLI `docker desktop --help`, enable/disable help, and status: CLI available; no WSL-integration toggle command exposed. Status emitted an unrelated cgroup pause diagnostic; no status change attempted.
+- Computer-use native pipe: failed to connect, Windows reported “The system cannot find the file specified.” No UI action occurred.
+- Ubuntu Docker Desktop CLI had earlier reported Docker Engine 29.10.1; Containerlab 0.83.0 dry-run passes with the pinned 10-node topology.
+- No native Engine install, WSL setting modification, lab deployment, or container/volume mutation occurred.
+
+Owner authorization:
+- Owner approved native Ubuntu Docker Engine install/start and disabling Docker Desktop integration for Ubuntu only.
+- Because Docker Desktop reports 42 active containers and applying integration settings may restart/interrupt the Desktop engine, await the owner’s manual toggle or safe maintenance window before applying. Then install from the signed Docker apt repository and verify the native daemon and empty native `docker ps` independently of Desktop.
+
+Research:
+- https://docs.docker.com/engine/install/ubuntu/
+- https://containerlab.dev/windows/
+- https://docs.docker.com/desktop/features/wsl/
+Scanner acquisition attempt:
+- Gitleaks was not installed. Queried official GitHub latest-release API (tag v8.30.1), then attempted to download the Windows x64 archive and official checksums to the Windows TEMP folder.
+- The GitHub release asset request stalled with a zero-byte archive; the process was interrupted after >75 seconds. No checksum was verified and no scanner binary was executed. The incomplete zero-byte temp file was left outside the repository; no source/history scan is claimed.
+- Official project documentation confirms signed/official release downloads are available and supports redacted scan output: https://github.com/gitleaks/gitleaks.
+Preview recheck:
+- Image inspect found netsentinel-web:release-review-current, image ID sha256:af168c52252e372e9c9e32f14d4a435b6ace3a96f5fb30c94188c6b8ccaad8d2.
+- Started netsentinel-web-review-20261211 with loopback binding 127.0.0.1:25183, 128 MiB memory, 0.5 CPU and no persistent volume; Docker returned container ID 28403f4ab6e338da3f2b50b771ff64c4a1f46817d89c603cf3414247fe2ff7e4.
+- Follow-up PowerShell HTTP probes to /, /login, /healthz each returned unavailable (WebException) within 5-second per-request timeouts. Preview reachability therefore FAILS at this recheck; do not advertise the URL until retested after the Desktop setting change.
+- The container was not removed because the owner was changing Docker Desktop WSL integration during this check; no Docker commands were issued after their response.
+
+Corrected current preview probe (2026-12-11, Windows PowerShell `Invoke-WebRequest`, Docker inspect; read-only):
+- `netsentinel-web-review-20261211` is running, loopback `127.0.0.1:25183` -> container `8080/tcp`, 128 MiB memory cap, 0.5 CPU, no volumes/backend.
+- `/` 200; `/login` 200; `/healthz` 200; `/ml/api/v1/ready` 404 (expected: static Nginx image does not include ML/backend proxy).
+- This later corrected probe supersedes the earlier failed probe in this file. Current WSL read-only probe still resolves `/usr/bin/docker` to `/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker`; Desktop socket remains mounted. No native Docker packages or lab deployment.
+- Docker Desktop container count at this probe: 43. No existing container or volume was modified by this check.

@@ -1,0 +1,15 @@
+﻿Test suite: ai.netsentinel.backend.security.AuthSessionLifecycleTest
+Tests: 5
+Failures: 0
+Errors: 0
+Skipped: 0
+Command: apps/backend/.\mvnw.cmd -Dtest=AuthSessionLifecycleTest test (Temurin JDK 21)
+Exit code: 0 (delegated runner result)
+Raw Surefire report: apps/backend/target/surefire-reports/TEST-ai.netsentinel.backend.security.AuthSessionLifecycleTest.xml (generated/ignored; inspected XML attributes confirm the counts above)
+Scope: role downgrade and disabled-account invalidation on authenticated HTTP requests. Full backend suite not rerun after this change.
+
+Backend full-suite rerun after AccountSessionRevalidationFilter:
+- Command: `apps/backend/./mvnw.cmd test` with Temurin JDK 21.0.13.1, `MAVEN_OPTS=-Xmx768m`.
+- Exit code: 0; Maven reports 65 tests, 0 failures, 0 errors, 0 skipped; Neo4j 5.26 and ClickHouse 25.8 Testcontainers started and passed.
+- This supersedes the earlier statement that the full suite predated the session filter. Raw generated Surefire reports are under ignored `apps/backend/target/surefire-reports/`.
+- Residual: full session invalidation for already-open SSE streams remains untested/unimplemented.

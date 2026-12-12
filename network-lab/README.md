@@ -5,12 +5,19 @@ the source of *live* network evidence. The Neo4j seed in
 `apps/backend/src/main/java/ai/netsentinel/backend/graph/GraphInitializer.java`
 declares the same addressing so the graph and the lab stay aligned.
 
-> **Status in this environment: BLOCKED.** Docker Desktop WSL integration is
-> not enabled, so the lab has never been deployed here. Nothing in this
-> directory has been presented as executed. Do not mark live Containerlab
-> verification as passed until `deploy.sh` has actually run and
-> `collect-evidence.sh` has produced a LIVE bundle.
+> **Status in this environment: BLOCKED.** Containerlab is installed and the
+> Ubuntu WSL Docker CLI reaches Docker Desktop, but Containerlab's official
+> Windows instructions require a Docker Engine running inside the target WSL
+> distro alongside Containerlab. The lab has not been deployed. Do not mark
+> live verification passed until the supported host setup is active and actual
+> runtime evidence is collected.
 
+
+## Current execution status (2026-12-11)
+
+Containerlab 0.83.0 is installed in Ubuntu WSL and Docker Desktop Engine 29.10.1 is reachable from its CLI. The official Containerlab Windows guide says the target WSL distro must use a Linux Docker Engine alongside Containerlab rather than Docker Desktop integration; therefore CLI connectivity alone is not enough for the host-side network-link operations. The lab has not been deployed. No runtime observation, probe, scenario, recovery, or live telemetry has been collected. The scenario YAML documents expected evidence; the repository does not yet include a running collector pipeline that emits those measurements to ClickHouse/Neo4j.
+
+The evidence script accepts only the five declared scenario IDs and a bounded safe experiment identifier, verifies all ten fixed lab containers, collects routes/probes, and writes `mode=LIVE` metadata only after successful collection. Recovery verification now checks the declared link/DNS outcomes; packet-loss, latency and congestion return `INSUFFICIENT_EVIDENCE` because the current probe does not record an experiment-bound before/after baseline. These script changes have syntax checks pending and have not been exercised against a running lab.
 ## Topology
 
 ```
@@ -51,12 +58,13 @@ responder and HTTP server are real processes, not mocked endpoints.
 
 ## Requirements
 
-- Linux host, or Windows with WSL2 and Docker Desktop WSL integration enabled
+- Supported Linux host, or Windows WSL2 running a Linux Docker Engine alongside Containerlab (see the [official Containerlab Windows/WSL guide](https://containerlab.dev/windows/)); do not route Containerlab through Docker Desktop's WSL integration
 - Docker Engine reachable from the shell
 - [Containerlab](https://containerlab.dev/install/) 0.6x+
 - Root (or sudo) for container management and `tc`/link operations
-- Egress to Docker Hub on first deploy (images: `frrouting/frr:v9.1.0`,
-  `python:3.12-alpine`)
+- Registry access during initial image preparation: FRRouting release image on
+  Quay.io and Python's official image on Docker Hub. The topology pins both
+  image digests for reproducible pulls.
 
 ## Commands
 
@@ -103,6 +111,12 @@ docker exec clab-netsentinel-lab-client-1 python3 /opt/lab/probe.py
 
 The inject/recover scripts are allowlisted by scenario id. They never accept a
 container name, interface, rate or command from the caller.
+
+The management subnet is `10.255.255.0/24`, selected after checking current
+Docker network ranges. `external-access: false` and disabled bridge IP
+masquerading keep lab nodes from reaching external networks through the
+management interface. The data plane uses only the declared `10.10.0.0/16`
+lab addresses.
 
 ## Evidence rules
 

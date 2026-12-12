@@ -1,11 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
-import { api, ensureCsrf } from "../lib/api";
+import { api, ApiRequestError, ensureCsrf } from "../lib/api";
 import type { SessionResponse } from "../lib/types";
 
 interface AuthContextValue {
   session: SessionResponse | null;
   loading: boolean;
+  authError: string | null;
   login: (email: string, password: string) => Promise<SessionResponse>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
@@ -22,25 +23,40 @@ const ANONYMOUS: SessionResponse = {
   message: null,
 };
 
+function isSessionResponse(value: unknown): value is SessionResponse {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    typeof (value as SessionResponse).authenticated === "boolean" &&
+    Array.isArray((value as SessionResponse).roles)
+  );
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<SessionResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [sessionError, setSessionError] = useState<string | null>(null);
+  const [csrfError, setCsrfError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     try {
       const next = await api.auth.session();
+      if (!isSessionResponse(next)) throw new Error("Invalid session response");
       setSession(next);
-    } catch {
+      setSessionError(null);
+    } catch (cause) {
       setSession(ANONYMOUS);
+      setSessionError(cause instanceof ApiRequestError && cause.status === 401 ? null : "The authentication service is unavailable. Session status could not be verified.");
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    ensureCsrf()
-      .catch(() => undefined)
-      .finally(() => refresh());
+    void refresh();
+    void ensureCsrf()
+      .then(() => setCsrfError(null))
+      .catch(() => setCsrfError("The sign-in security service is unavailable. Submitting the form will retry it."));
   }, [refresh]);
 
   useEffect(() => {
@@ -50,9 +66,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = useCallback(async (email: string, password: string) => {
+    await ensureCsrf();
+    setCsrfError(null);
     const next = await api.auth.login(email, password);
+    if (!isSessionResponse(next)) throw new Error("The authentication service returned an invalid session response.");
     await api.auth.resetCsrf().catch(() => undefined);
     setSession(next);
+    setSessionError(null);
+    setCsrfError(null);
     return next;
   }, []);
 
@@ -71,8 +92,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo<AuthContextValue>(
-    () => ({ session, loading, login, logout, refresh, hasRole }),
-    [session, loading, login, logout, refresh, hasRole],
+    () => ({ session, loading, authError: csrfError ?? sessionError, login, logout, refresh, hasRole }),
+    [session, loading, csrfError, sessionError, login, logout, refresh, hasRole],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

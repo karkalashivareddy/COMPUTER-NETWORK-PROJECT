@@ -1,0 +1,11 @@
+﻿Date: 2026-12-11
+Source tree: dirty uncommitted branch codex/release-execution at 163b8e68380536585e2e2a66244750c20563769a
+Build: docker build --file apps/web/Dockerfile --tag netsentinel-web:release-review-current apps/web; exit 0
+Container: netsentinel-preview-web-final; loopback 127.0.0.1:25183; memory cap 128 MiB; no volumes; no API backend attached
+Image ID: sha256:af168c52252e372e9c9e32f14d4a435b6ace3a96f5fb30c94188c6b8ccaad8d2
+Manifest digest: netsentinel-web@sha256:af168c52252e372e9c9e32f14d4a435b6ace3a96f5fb30c94188c6b8ccaad8d2
+nginx -t: exit 0
+GET /: 200
+GET /login: 200 (static shell only; authentication unavailable)
+GET /healthz: 200
+GET /ml/api/v1/ready: 404

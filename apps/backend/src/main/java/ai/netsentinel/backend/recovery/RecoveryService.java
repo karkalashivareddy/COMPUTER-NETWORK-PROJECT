@@ -1,13 +1,8 @@
 package ai.netsentinel.backend.recovery;
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
-import java.util.regex.Pattern;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,7 +10,6 @@ import org.springframework.stereotype.Service;
 
 import ai.netsentinel.backend.audit.AuditService;
 import ai.netsentinel.backend.common.Exceptions.ConflictException;
-import ai.netsentinel.backend.common.Exceptions.ForbiddenOperationException;
 import ai.netsentinel.backend.common.Exceptions.LabUnavailableException;
 import ai.netsentinel.backend.common.Exceptions.NotFoundException;
 import ai.netsentinel.backend.config.AppProperties;
@@ -26,28 +20,13 @@ import ai.netsentinel.backend.telemetry.TelemetryRepository;
 
 /**
  * Bounded recovery orchestration. Actions are allowlisted, scoped to one device
- * and never accept free-form commands. Execution requires both an explicit
- * approval and a configured live lab control adapter; without one the action is
- * refused rather than marked successful.
+ * and never accept free-form commands. No action is currently exposed because
+ * this build has no scoped lab control adapter to execute and independently verify one.
  */
 @Service
 public class RecoveryService {
 
     private static final Logger log = LoggerFactory.getLogger(RecoveryService.class);
-    private static final Pattern SAFE_IDENTIFIER = Pattern.compile("^[A-Za-z0-9][A-Za-z0-9._:/-]{0,119}$");
-
-    private static final Map<String, ActionSpec> ACTIONS = Map.of(
-            "INTERFACE_RESTORE", new ActionSpec("INTERFACE_RESTORE",
-                    "No shutdown of one interface and restore its prior configuration.", Set.of("interfaceName")),
-            "CONFIG_ROLLBACK", new ActionSpec("CONFIG_ROLLBACK",
-                    "Roll a device back to a previously captured configuration snapshot.", Set.of("configurationId")),
-            "BGP_SESSION_RESET", new ActionSpec("BGP_SESSION_RESET",
-                    "Clear one BGP neighbor session so it re-establishes.", Set.of()),
-            "OSPF_PROCESS_RESTART", new ActionSpec("OSPF_PROCESS_RESTART",
-                    "Restart the OSPF process on one device.", Set.of()),
-            "SERVICE_RESTART", new ActionSpec("SERVICE_RESTART",
-                    "Restart a declared lab service container.", Set.of("serviceId")));
-
     private final IncidentRepository incidents;
     private final TelemetryRepository telemetry;
     private final AuditService audit;
@@ -64,29 +43,12 @@ public class RecoveryService {
     }
 
     public List<String> allowedActions() {
-        return ACTIONS.keySet().stream().sorted().toList();
+        return List.of();
     }
 
     public Map<String, Object> propose(String incidentId, IncidentDtos.RecoveryRequest request) {
-        if (incidents.find(incidentId).isEmpty()) {
-            throw new NotFoundException("Incident " + incidentId + " does not exist.");
-        }
-        String actionType = normalize(request.actionType());
-        ActionSpec spec = ACTIONS.get(actionType);
-        if (spec == null) {
-            throw new IllegalArgumentException("Recovery action is not allowlisted. Allowed: " + allowedActions());
-        }
-        Map<String, Object> parameters = validateParameters(actionType, request.parameters());
-        if (request.rationale() == null || request.rationale().isBlank()) {
-            throw new IllegalArgumentException("A rationale is required for every recovery action.");
-        }
-        String id = incidents.createRecovery(incidentId, actionType, request.targetDeviceId(), parameters,
-                request.rationale(), AuditService.currentActor());
-        audit.record("RECOVERY_PROPOSED", "RecoveryAction", id, "SUCCESS",
-                Map.of("incidentId", incidentId, "actionType", actionType));
-        stream.publish("recovery.proposed", Map.of("recoveryId", id, "incidentId", incidentId,
-                "actionType", actionType, "status", "PROPOSED"));
-        return view(id);
+        throw new IllegalArgumentException("Recovery action '" + request.actionType()
+                + "' is not supported by the configured lab capabilities. No executable actions are registered.");
     }
 
     public Map<String, Object> approve(String recoveryId, String note) {
@@ -145,6 +107,11 @@ public class RecoveryService {
                     "Independent verification requires an EXECUTED action. Current status: " + action.get("status")
                             + ". Verification is never inferred from intent.");
         }
+        if (allowedActions().isEmpty()) {
+            throw new LabUnavailableException(
+                    "No recovery action has a configured scoped adapter and scenario-specific verifier. "
+                            + "Existing execution records cannot be verified from generic probe history.");
+        }
         String deviceId = String.valueOf(action.getOrDefault("targetDeviceId", ""));
         String target = request != null && request.target() != null && !request.target().isBlank()
                 ? request.target()
@@ -178,42 +145,12 @@ public class RecoveryService {
         return Map.of("action", action, "verifications", incidents.verifications(recoveryId),
                 "allowedActions", allowedActions(),
                 "executionSemantics",
-                "Allowlisted, single-device actions. Execution requires approval and a configured live lab adapter; "
-                        + "verification requires independent ClickHouse probe evidence.");
+                "No executable actions are registered until a scoped lab adapter and independent verification are configured; "
+                        + "the execution endpoint remains fail-closed.");
     }
 
     public List<Map<String, Object>> timeline(int limit) {
         return incidents.allRecoveries(limit);
     }
 
-    private Map<String, Object> validateParameters(String actionType, Map<String, Object> supplied) {
-        ActionSpec spec = ACTIONS.get(actionType);
-        Map<String, Object> clean = new LinkedHashMap<>();
-        Map<String, Object> input = supplied == null ? Map.of() : supplied;
-        for (String key : input.keySet()) {
-            if (!spec.allowedParameters().contains(key)) {
-                throw new IllegalArgumentException("Parameter '" + key + "' is not allowed for " + actionType
-                        + ". Allowed parameters: " + spec.allowedParameters());
-            }
-        }
-        for (String required : spec.allowedParameters()) {
-            Object value = input.get(required);
-            String text = value == null ? "" : String.valueOf(value).trim();
-            if (text.isEmpty()) {
-                throw new IllegalArgumentException("Parameter '" + required + "' is required for " + actionType + ".");
-            }
-            if (!SAFE_IDENTIFIER.matcher(text).matches()) {
-                throw new IllegalArgumentException("Parameter '" + required + "' contains unsupported characters.");
-            }
-            clean.put(required, text);
-        }
-        return clean;
-    }
-
-    private static String normalize(String value) {
-        return value == null ? "" : value.trim().toUpperCase(Locale.ROOT);
-    }
-
-    private record ActionSpec(String name, String description, Set<String> allowedParameters) {
-    }
 }

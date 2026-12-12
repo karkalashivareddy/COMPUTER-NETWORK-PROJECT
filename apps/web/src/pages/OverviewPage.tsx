@@ -6,19 +6,16 @@ import { ModeBadge, Card, ErrorState, LoadingState, Notice, PageHeader, Severity
 import { api } from "../lib/api";
 import { formatDateTime, formatNumber, relativeTime, titleCase } from "../lib/format";
 import { useAsync, useInterval } from "../lib/useAsync";
-import type { IncidentSummary, PageResponse, RateBucket, TelemetrySummary } from "../lib/types";
 
 export function OverviewPage() {
   const state = useAsync(
     async () => {
       const [overview, summary, rate, incidents, topoState] = await Promise.all([
         api.system.overview(),
-        api.telemetry.summary(60).catch(() => ({}) as TelemetrySummary),
-        api.telemetry.rate(120).catch(() => [] as RateBucket[]),
-        api.incidents.list({ size: 8 }).catch(
-          () => ({ items: [], total: 0, page: 0, size: 0, generatedAt: "" }) as PageResponse<IncidentSummary>,
-        ),
-        api.topology.state().catch(() => ({}) as Record<string, unknown>),
+        api.telemetry.summary(60),
+        api.telemetry.rate(120),
+        api.incidents.list({ size: 8 }),
+        api.topology.state(),
       ]);
       return { overview, summary, rate, incidents, topoState };
     },
@@ -94,7 +91,7 @@ export function OverviewPage() {
         <Card
           title="Telemetry event rate"
           subtitle="Stored ClickHouse buckets · last 120 minutes"
-          actions={<ModeBadge mode="REPLAY" label="Stored" />}
+          actions={<span className="pill" title="Aggregated from persisted observations">Stored observations</span>}
         >
           <EventRateChart data={rate} />
         </Card>

@@ -6,7 +6,6 @@ import org.neo4j.driver.types.Node;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Repository;
 
-import org.neo4j.driver.Values;
 import org.springframework.data.neo4j.core.Neo4jClient;
 
 @Repository
@@ -24,20 +23,23 @@ public class UserGraphRepository {
         neo4j.query("MERGE (r:Role {name:$role})").bind(role).to("role").run();
     }
 
-    public void upsertUser(String id, String email, String displayName, String rawPassword, String... roles) {
+    public boolean createUserIfAbsent(String id, String email, String displayName, String rawPassword, String... roles) {
         String hash = passwordEncoder.encode(rawPassword);
-        neo4j.query("""
+        return neo4j.query("""
                 MERGE (u:User {email:$email})
-                ON CREATE SET u.id = $id, u.createdAt = datetime()
-                SET u.displayName=$displayName, u.passwordHash=$hash, u.enabled=true, u.updatedAt=datetime()
-                WITH u
-                UNWIND $roles AS roleName
-                MERGE (r:Role {name:roleName})
-                MERGE (u)-[:HAS_ROLE]->(r)
+                ON CREATE SET u.id = $id, u.displayName=$displayName, u.passwordHash=$hash,
+                    u.enabled=true, u.createdAt=datetime(), u.updatedAt=datetime(), u.bootstrapPending=true
+                WITH u, coalesce(u.bootstrapPending, false) AS created
+                REMOVE u.bootstrapPending
+                FOREACH (roleName IN CASE WHEN created THEN $roles ELSE [] END |
+                    MERGE (r:Role {name:roleName})
+                    MERGE (u)-[:HAS_ROLE]->(r)
+                )
+                RETURN created AS created
                 """)
                 .bindAll(Map.of("id", id, "email", email, "displayName", displayName, "hash", hash))
                 .bind(java.util.List.of(roles)).to("roles")
-                .run();
+                .fetch().one().map(row -> Boolean.TRUE.equals(row.get("created"))).orElse(false);
     }
 
     public java.util.Optional<UserRecord> findByEmail(String email) {

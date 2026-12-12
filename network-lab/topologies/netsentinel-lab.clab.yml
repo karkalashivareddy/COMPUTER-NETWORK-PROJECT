@@ -14,14 +14,17 @@ name: netsentinel-lab
 
 mgmt:
   network: netsentinel-mgmt
-  ipv4-subnet: 172.31.255.0/24
+  ipv4-subnet: 10.255.255.0/24
   mtu: 1500
+  external-access: false
+  driver-opts:
+    com.docker.network.bridge.enable_ip_masquerade: "false"
 
 topology:
   nodes:
     edge-r1:
       kind: linux
-      image: frrouting/frr:v9.1.0
+      image: quay.io/frrouting/frr:9.1.0@sha256:f310c2ebb3827fa03b9674ee05e70a7d5eef2123bcc3b475eb2ef14dafcb52b4
       sysctls:
         net.ipv4.ip_forward: 1
       binds:
@@ -30,7 +33,7 @@ topology:
 
     core-r1:
       kind: linux
-      image: frrouting/frr:v9.1.0
+      image: quay.io/frrouting/frr:9.1.0@sha256:f310c2ebb3827fa03b9674ee05e70a7d5eef2123bcc3b475eb2ef14dafcb52b4
       sysctls:
         net.ipv4.ip_forward: 1
       binds:
@@ -39,7 +42,7 @@ topology:
 
     core-r2:
       kind: linux
-      image: frrouting/frr:v9.1.0
+      image: quay.io/frrouting/frr:9.1.0@sha256:f310c2ebb3827fa03b9674ee05e70a7d5eef2123bcc3b475eb2ef14dafcb52b4
       sysctls:
         net.ipv4.ip_forward: 1
       binds:
@@ -48,7 +51,7 @@ topology:
 
     access-r1:
       kind: linux
-      image: frrouting/frr:v9.1.0
+      image: quay.io/frrouting/frr:9.1.0@sha256:f310c2ebb3827fa03b9674ee05e70a7d5eef2123bcc3b475eb2ef14dafcb52b4
       sysctls:
         net.ipv4.ip_forward: 1
       binds:
@@ -57,7 +60,7 @@ topology:
 
     access-r2:
       kind: linux
-      image: frrouting/frr:v9.1.0
+      image: quay.io/frrouting/frr:9.1.0@sha256:f310c2ebb3827fa03b9674ee05e70a7d5eef2123bcc3b475eb2ef14dafcb52b4
       sysctls:
         net.ipv4.ip_forward: 1
       binds:
@@ -66,7 +69,7 @@ topology:
 
     dns-srv:
       kind: linux
-      image: python:3.12-alpine
+      image: python:3.12-alpine@sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612
       binds:
         - ../configurations/hosts/dns_server.py:/opt/lab/dns_server.py:ro
       exec:
@@ -77,7 +80,7 @@ topology:
 
     web-srv:
       kind: linux
-      image: python:3.12-alpine
+      image: python:3.12-alpine@sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612
       binds:
         - ../configurations/hosts/keepalive.py:/opt/lab/keepalive.py:ro
         - ../configurations/web:/opt/lab/web:ro
@@ -89,7 +92,7 @@ topology:
 
     client-1:
       kind: linux
-      image: python:3.12-alpine
+      image: python:3.12-alpine@sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612
       binds:
         - ../configurations/hosts/keepalive.py:/opt/lab/keepalive.py:ro
         - ../configurations/hosts/probe.py:/opt/lab/probe.py:ro
@@ -101,7 +104,7 @@ topology:
 
     client-2:
       kind: linux
-      image: python:3.12-alpine
+      image: python:3.12-alpine@sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612
       binds:
         - ../configurations/hosts/keepalive.py:/opt/lab/keepalive.py:ro
         - ../configurations/hosts/probe.py:/opt/lab/probe.py:ro
@@ -113,7 +116,7 @@ topology:
 
     traffic-gen:
       kind: linux
-      image: python:3.12-alpine
+      image: python:3.12-alpine@sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612
       binds:
         - ../configurations/hosts/traffic.py:/opt/lab/traffic.py:ro
         - ../configurations/hosts/probe.py:/opt/lab/probe.py:ro

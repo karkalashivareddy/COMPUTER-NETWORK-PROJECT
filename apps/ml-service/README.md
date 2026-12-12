@@ -1,4 +1,4 @@
-﻿# NetSentinel ML Service
+# NetSentinel ML Service
 
 Self-contained Python/FastAPI service for NetSentinel AI fault classification, anomaly scoring, and explainability.
 
@@ -10,41 +10,37 @@ Self-contained Python/FastAPI service for NetSentinel AI fault classification, a
 
 ## API (versioned)
 - `GET /api/v1/health` - liveness
-- `GET /api/v1/ready` - readiness (model artifact loaded)
+- `GET /api/v1/ready` - readiness (HTTP 503 unless a verified, compatible model bundle is loaded)
 - `GET /api/v1/models` - model metadata/metrics summary
 - `POST /api/v1/predict` - hybrid fault prediction
 - `POST /api/v1/anomaly` - IsolationForest anomaly score
 - `POST /api/v1/explain` - prediction + evidence/contributions (not causal proof)
 - `POST /api/v1/train` - disabled unless `ML_ALLOW_TRAINING=true`; offline script is the supported path
 
-## Setup (Windows / Python 3.13)
+## Setup (Python 3.13)
+From the repository root:
+
 ```powershell
-cd C:\Users\karka\COMPUTER-NETWORK-PROJECT\apps\ml-service
-python -m venv .venv
-.\.venv\Scripts\python -m pip install --upgrade pip
-.\.venv\Scripts\python -m pip install -r requirements.txt
+python -m venv apps/ml-service/.venv
+.\apps\ml-service\.venv\Scripts\python -m pip install -r apps/ml-service/requirements.txt
 ```
 
-## Generate simulated dataset
-```powershell
-cd C:\Users\karka\COMPUTER-NETWORK-PROJECT
-.\apps\ml-service\.venv\Scripts\python ml/preprocessing/generate_dataset.py --episodes-per-class 40 --seed 20260404
-```
-Outputs (gitignored generated data): `datasets/samples/generated/episodes.csv`, `episodes.jsonl`.
-Manifest (committable): `datasets/manifests/simulated_episodes_v1.json`.
+## Prepare local model artifacts
+This builds an episode-level simulated dataset in a temporary directory, verifies the dataset hash, trains the pinned model families with fixed seeds, and writes a checksum/runtime manifest beside the ignored joblib files. The evaluation report is generated from the run.
 
-## Train/evaluate (offline)
 ```powershell
-cd C:\Users\karka\COMPUTER-NETWORK-PROJECT
-.\apps\ml-service\.venv\Scripts\python ml/training/train_models.py
+.\apps\ml-service\.venv\Scripts\python ml/training/prepare_artifacts.py
 ```
-Artifacts: `apps/ml-service/artifacts/*.joblib`, `apps/ml-service/artifacts/model_metadata.json`.
-Measured results: `ml/evaluation/RESULTS.md`, `ml/evaluation/results.json`.
+
+Artifacts: `apps/ml-service/artifacts/*.joblib`, `model_metadata.json`, and `artifact_manifest.json`. The service checks SHA-256 hashes and exact dependency versions before loading joblib files. Never load artifacts from untrusted sources. Pass `--work-dir <path>` to retain generated training data for inspection.
+
+## Container build
+Build from repository root so the image can use the checked-in dataset generator and training code. The root Compose configuration uses this Dockerfile and produces the artifact bundle during image build. This does not collect or represent live network data.
 
 ## Run service
 ```powershell
 cd C:\Users\karka\COMPUTER-NETWORK-PROJECT\apps\ml-service
-.\.venv\Scripts\python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+.\.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 ## Tests

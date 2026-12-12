@@ -34,7 +34,8 @@ public class RecoveryController {
     @GetMapping("/actions")
     Map<String, Object> actions() {
         return Map.of("allowedActions", recovery.allowedActions(),
-                "semantics", "Allowlisted bounded actions only. No arbitrary command or target selection is accepted.");
+                "semantics", "No executable action is registered until a scoped lab adapter and independent verification exist. "
+                        + "Recovery proposals are rejected and execution remains fail-closed.");
     }
 
     @GetMapping

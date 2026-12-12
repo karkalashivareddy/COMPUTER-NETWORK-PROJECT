@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import ai.netsentinel.backend.audit.AuditService;
+import ai.netsentinel.backend.common.Exceptions.ConflictException;
 import ai.netsentinel.backend.domain.RoleName;
 import ai.netsentinel.backend.graph.UserGraphRepository;
 import ai.netsentinel.backend.report.ReportService;
@@ -66,7 +67,9 @@ public class AdminController {
             }
         }
         String id = "user-" + UUID.randomUUID();
-        users.upsertUser(id, request.email(), request.displayName(), request.password(), roles.toArray(String[]::new));
+        if (!users.createUserIfAbsent(id, request.email(), request.displayName(), request.password(), roles.toArray(String[]::new))) {
+            throw new ConflictException("An account with that email already exists.");
+        }
         audit.record("USER_PROVISIONED", "User", id, "SUCCESS",
                 Map.of("email", request.email(), "roles", roles));
         return ResponseEntity.status(HttpStatus.CREATED)

@@ -1,0 +1,18 @@
+﻿ML evaluation integrity follow-up — 2026-12-11
+
+Commands and results (apps/ml-service working directory):
+- .venv\Scripts\python.exe -m pytest -q tests/test_model_store.py tests/test_api.py tests/test_data_quality.py — 35 passed, 1 existing warning, exit 0.
+- .venv\Scripts\python.exe -m pytest -q — 47 passed, 1 existing warning, exit 0.
+- Python compileall and git diff --check — exit 0.
+
+Verified scope:
+- Dataset generator assigns each fault-class/four-of-five-template family group to exactly one train/validation/test split.
+- Trainer rejects legacy datasets with a template family crossing split boundaries.
+- API tags each model evaluation as invalid, limited, or unknown and marks current benchmarks unusable.
+- Generated default dataset has five families per class, zero overlap, and only 5–6 test / 4–8 validation samples per class (one held-out family each).
+
+Limitations:
+- The tracked legacy CSV/manifest and existing artifacts/results were not rewritten. The legacy CSV is rejected by the updated trainer.
+- No retraining, new evaluation, metrics refresh, artifact refresh, or ML image build occurred. Existing 1.0000 results are historical contaminated-split values and are superseded/not accepted as a benchmark.
+- Exactly five groups per class is too few for meaningful benchmark claims. Obtain a larger independent dataset before publishing comparative performance.
+- The full suite has one existing Starlette/AnyIO deprecation warning; no failure/skip/error.

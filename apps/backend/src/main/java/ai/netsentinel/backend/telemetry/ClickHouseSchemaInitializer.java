@@ -118,6 +118,7 @@ public class ClickHouseSchemaInitializer implements ApplicationRunner {
         sql.add("""
                 CREATE TABLE IF NOT EXISTS netsentinel.measurements (
                   measurement_id String,
+                  source_id LowCardinality(String),
                   device_id LowCardinality(String),
                   interface_id String,
                   metric LowCardinality(String),
@@ -132,6 +133,9 @@ public class ClickHouseSchemaInitializer implements ApplicationRunner {
                 PARTITION BY toYYYYMM(observed_at)
                 ORDER BY (observed_at, device_id, metric)
                 """ + ttl);
+
+        // Additive migration for installations created before source identity was persisted for measurements.
+        sql.add("ALTER TABLE netsentinel.measurements ADD COLUMN IF NOT EXISTS source_id LowCardinality(String) AFTER measurement_id");
 
         sql.add("""
                 CREATE TABLE IF NOT EXISTS netsentinel.feature_windows (

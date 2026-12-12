@@ -15,6 +15,7 @@ interface StreamContextValue {
   state: StreamState;
   events: StreamEvent[];
   lastEventAt: string | null;
+  resyncReason: string | null;
   error: string | null;
   clear: () => void;
 }
@@ -28,6 +29,7 @@ export function StreamProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<StreamState>("IDLE");
   const [events, setEvents] = useState<StreamEvent[]>([]);
   const [lastEventAt, setLastEventAt] = useState<string | null>(null);
+  const [resyncReason, setResyncReason] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const sourceRef = useRef<EventSource | null>(null);
   const counter = useRef(0);
@@ -66,6 +68,9 @@ export function StreamProvider({ children }: { children: ReactNode }) {
         data = { raw: event.data };
       }
       const type = event.type && event.type !== "message" ? event.type : String(data.type ?? data.event ?? "stream");
+      if (type === "stream.resync" && data.refetchRequired === true) {
+        setResyncReason(typeof data.reason === "string" ? data.reason : "REPLAY_GAP");
+      }
       setEvents((previous) =>
         [{ id: event.lastEventId || `local-${counter.current}`, type, receivedAt, data }, ...previous].slice(
           0,
@@ -76,7 +81,7 @@ export function StreamProvider({ children }: { children: ReactNode }) {
     };
 
     source.onmessage = listener;
-    ["telemetry.event", "incident.created", "incident.updated", "diagnosis.completed", "recovery.proposed",
+    ["stream.resync", "telemetry.event", "incident.created", "incident.updated", "diagnosis.completed", "recovery.proposed",
       "recovery.approved", "recovery.verified", "system.heartbeat"].forEach((type) => {
       source.addEventListener(type, listener as EventListener);
     });
@@ -88,8 +93,8 @@ export function StreamProvider({ children }: { children: ReactNode }) {
   }, [session?.authenticated]);
 
   const value = useMemo<StreamContextValue>(
-    () => ({ state, events, lastEventAt, error, clear: () => setEvents([]) }),
-    [state, events, lastEventAt, error],
+    () => ({ state, events, lastEventAt, resyncReason, error, clear: () => setEvents([]) }),
+    [state, events, lastEventAt, resyncReason, error],
   );
 
   return <StreamContext.Provider value={value}>{children}</StreamContext.Provider>;

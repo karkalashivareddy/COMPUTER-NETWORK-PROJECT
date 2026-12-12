@@ -101,6 +101,7 @@ export function IncidentsPage() {
               <Search size={14} style={{ position: "absolute", left: 10, top: 10, color: "var(--text-dim)" }} />
               <input
                 className="input"
+                aria-label="Search incidents by title, summary, or ID"
                 style={{ paddingLeft: 30, width: 220 }}
                 placeholder="Search title, summary, id…"
                 value={search}

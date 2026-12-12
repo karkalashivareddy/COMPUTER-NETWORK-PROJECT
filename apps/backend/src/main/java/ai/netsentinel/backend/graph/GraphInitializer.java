@@ -2,7 +2,6 @@ package ai.netsentinel.backend.graph;
 
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -59,25 +58,20 @@ public class GraphInitializer implements ApplicationRunner {
             log.info("Development seed disabled; no demo users created.");
             return;
         }
-        if (users.countUsers() > 0) {
-            return;
-        }
         String password = properties.bootstrapAdminPassword();
-        boolean generated = false;
         if (password == null || password.isBlank()) {
-            password = "nsd-" + UUID.randomUUID().toString().substring(0, 12);
-            generated = true;
+            log.info("Development user seed skipped because NETSENTINEL_BOOTSTRAP_ADMIN_PASSWORD is not configured.");
+            return;
         }
         users.mergeRole("ADMIN");
         users.mergeRole("OPERATOR");
         users.mergeRole("ANALYST");
         users.mergeRole("VIEWER");
-        users.upsertUser("usr-admin", "admin@netsentinel.local", "Platform Administrator", password, "ADMIN", "OPERATOR", "ANALYST", "VIEWER");
-        users.upsertUser("usr-operator", "operator@netsentinel.local", "Network Operator", password, "OPERATOR", "ANALYST", "VIEWER");
-        users.upsertUser("usr-analyst", "analyst@netsentinel.local", "Network Analyst", password, "ANALYST", "VIEWER");
-        users.upsertUser("usr-viewer", "viewer@netsentinel.local", "Read-only Viewer", password, "VIEWER");
-        log.warn("Development users seeded (admin@netsentinel.local, operator@netsentinel.local, analyst@netsentinel.local, viewer@netsentinel.local). {}",
-                generated ? "Generated password: " + password : "Password supplied by NETSENTINEL_BOOTSTRAP_ADMIN_PASSWORD.");
+        users.createUserIfAbsent("usr-admin", "admin@netsentinel.local", "Platform Administrator", password, "ADMIN", "OPERATOR", "ANALYST", "VIEWER");
+        users.createUserIfAbsent("usr-operator", "operator@netsentinel.local", "Network Operator", password, "OPERATOR", "ANALYST", "VIEWER");
+        users.createUserIfAbsent("usr-analyst", "analyst@netsentinel.local", "Network Analyst", password, "ANALYST", "VIEWER");
+        users.createUserIfAbsent("usr-viewer", "viewer@netsentinel.local", "Read-only Viewer", password, "VIEWER");
+        log.info("Development seed accounts were created where absent; existing account credentials and roles were preserved.");
     }
 
     private void seedTopology() {
@@ -118,10 +112,11 @@ public class GraphInitializer implements ApplicationRunner {
         neo4j.query("""
                 UNWIND $devices AS d
                 MERGE (dev:Device {id:d.id})
+                ON CREATE SET dev.observedState='UNKNOWN', dev.stateSource='DECLARED_TOPOLOGY',
+                    dev.mode='SIMULATED', dev.updatedAt=datetime()
                 SET dev.name=d.name, dev.kind=d.kind, dev.managementIp=d.managementIp, dev.vendor=d.vendor,
-                    dev.model=d.model, dev.expectedState=d.expectedState, dev.observedState='UNKNOWN',
-                    dev.stateSource='DECLARED_TOPOLOGY', dev.mode='SIMULATED', dev.x=d.x, dev.y=d.y,
-                    dev.updatedAt=datetime()
+                    dev.model=d.model, dev.expectedState=d.expectedState, dev.x=d.x, dev.y=d.y,
+                    dev.declaredUpdatedAt=datetime()
                 WITH dev, d
                 MATCH (site:Site {id:d.siteId})
                 MERGE (dev)-[:LOCATED_IN]->(site)
@@ -156,10 +151,11 @@ public class GraphInitializer implements ApplicationRunner {
                 UNWIND $interfaces AS i
                 MATCH (d:Device {id:i.deviceId})
                 MERGE (iface:Interface {id:i.id})
+                ON CREATE SET iface.observedOperState='UNKNOWN', iface.stateSource='DECLARED_TOPOLOGY',
+                    iface.mode='SIMULATED', iface.updatedAt=datetime()
                 SET iface.name=i.name, iface.deviceId=i.deviceId, iface.ipv4=i.ipv4, iface.ifIndex=i.ifIndex,
-                    iface.adminState='UP', iface.expectedOperState=i.expectedState, iface.observedOperState='UNKNOWN',
-                    iface.stateSource='DECLARED_TOPOLOGY', iface.mode='SIMULATED', iface.speedMbps=1000,
-                    iface.updatedAt=datetime()
+                    iface.adminState='UP', iface.expectedOperState=i.expectedState, iface.speedMbps=1000,
+                    iface.declaredUpdatedAt=datetime()
                 MERGE (d)-[:HAS_INTERFACE]->(iface)
                 WITH iface, i
                 MATCH (s:Subnet {id:i.subnetId})
@@ -181,9 +177,10 @@ public class GraphInitializer implements ApplicationRunner {
         neo4j.query("""
                 UNWIND $links AS l
                 MERGE (link:Link {id:l.id})
+                ON CREATE SET link.observedState='UNKNOWN', link.stateSource='DECLARED_TOPOLOGY',
+                    link.mode='SIMULATED', link.updatedAt=datetime()
                 SET link.name=l.name, link.capacityMbps=l.capacityMbps, link.expectedState='UP',
-                    link.observedState='UNKNOWN', link.stateSource='DECLARED_TOPOLOGY', link.mode='SIMULATED',
-                    link.updatedAt=datetime()
+                    link.declaredUpdatedAt=datetime()
                 WITH link, l
                 MATCH (a:Interface {id:l.a}), (b:Interface {id:l.b})
                 MERGE (link)-[:HAS_ENDPOINT]->(a)
@@ -204,9 +201,11 @@ public class GraphInitializer implements ApplicationRunner {
                 UNWIND $services AS s
                 MATCH (d:Device {id:s.deviceId})
                 MERGE (svc:Service {id:s.id})
+                ON CREATE SET svc.observedState='UNKNOWN', svc.stateSource='DECLARED_TOPOLOGY',
+                    svc.mode='SIMULATED', svc.updatedAt=datetime()
                 SET svc.name=s.name, svc.kind=s.kind, svc.port=s.port, svc.deviceId=s.deviceId,
-                    svc.expectedState=s.expectedState, svc.observedState='UNKNOWN', svc.critical=s.critical,
-                    svc.stateSource='DECLARED_TOPOLOGY', svc.mode='SIMULATED', svc.updatedAt=datetime()
+                    svc.expectedState=s.expectedState, svc.critical=s.critical,
+                    svc.declaredUpdatedAt=datetime()
                 MERGE (d)-[:SERVES]->(svc)
                 MERGE (svc)-[:RUNS_ON]->(d)
                 """).bind(services).to("services").run();
@@ -229,8 +228,9 @@ public class GraphInitializer implements ApplicationRunner {
             neo4j.query("""
                     MATCH (d:Device {id:$deviceId}), (p:Protocol {id:'proto-ospf'})
                     MERGE (rp:RoutingPeer {id:$id})
+                    ON CREATE SET rp.observedState='UNKNOWN', rp.mode='SIMULATED', rp.updatedAt=datetime()
                     SET rp.deviceId=$deviceId, rp.protocol='OSPF', rp.area='0.0.0.0', rp.expectedState='FULL',
-                        rp.observedState='UNKNOWN', rp.mode='SIMULATED', rp.updatedAt=datetime()
+                        rp.declaredUpdatedAt=datetime()
                     MERGE (d)-[:PEERS_WITH]->(rp)
                     MERGE (rp)-[:USES_PROTOCOL]->(p)
                     """).bind(deviceId).to("deviceId").bind("peer-ospf-" + (++peerIndex)).to("id").run();

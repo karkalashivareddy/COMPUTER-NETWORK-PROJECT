@@ -1,7 +1,10 @@
-﻿__pycache__/
+__pycache__/
 *.pyc
 .pytest_cache/
 .venv/
 .env
 *.log
 artifacts/*.joblib
+
+# Generated from ignored local model weights; created during bootstrap/build.
+artifacts/artifact_manifest.json

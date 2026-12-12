@@ -1,9 +1,17 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+
+ShortIdentifier = Annotated[str, StringConstraints(min_length=1, max_length=128)]
+BoundedLabel = Annotated[str, StringConstraints(min_length=1, max_length=128)]
+LogText = Annotated[str, StringConstraints(max_length=500)]
+MetadataKey = Annotated[str, StringConstraints(min_length=1, max_length=64)]
+MetadataValue = Annotated[str, StringConstraints(max_length=256)]
+FeatureName = Annotated[str, StringConstraints(min_length=1, max_length=64)]
 
 
 FaultClass = Literal[
@@ -36,6 +44,12 @@ class ReadyResponse(StrictModel):
     reason: str | None = None
 
 
+class EvaluationValidity(StrictModel):
+    status: Literal["invalid", "limited", "unknown"]
+    benchmark_usable: bool
+    reason: str
+
+
 class ModelInfo(StrictModel):
     name: str
     version: str
@@ -44,6 +58,7 @@ class ModelInfo(StrictModel):
     loaded: bool
     trained_at: str | None = None
     metrics_summary: dict[str, Any] = Field(default_factory=dict)
+    evaluation_validity: EvaluationValidity
     notes: list[str] = Field(default_factory=list)
 
 
@@ -53,20 +68,20 @@ class ModelsResponse(StrictModel):
 
 
 class TopologyContext(StrictModel):
-    nodes_total: int | None = Field(default=None, ge=0)
-    links_total: int | None = Field(default=None, ge=0)
-    affected_nodes: list[str] = Field(default_factory=list)
-    affected_links: list[str] = Field(default_factory=list)
-    recent_changes: list[str] = Field(default_factory=list)
+    nodes_total: int | None = Field(default=None, ge=0, le=100_000)
+    links_total: int | None = Field(default=None, ge=0, le=500_000)
+    affected_nodes: list[BoundedLabel] = Field(default_factory=list, max_length=64)
+    affected_links: list[BoundedLabel] = Field(default_factory=list, max_length=64)
+    recent_changes: list[LogText] = Field(default_factory=list, max_length=64)
 
 
 class PredictRequest(StrictModel):
-    episode_id: str | None = None
-    features: dict[str, float | int | bool] = Field(default_factory=dict)
-    log_messages: list[str] = Field(default_factory=list)
+    episode_id: ShortIdentifier | None = None
+    features: dict[FeatureName, float | int | bool] = Field(default_factory=dict, max_length=32)
+    log_messages: list[LogText] = Field(default_factory=list, max_length=200)
     topology_context: TopologyContext = Field(default_factory=TopologyContext)
-    recent_events: list[str] = Field(default_factory=list)
-    metadata: dict[str, Any] = Field(default_factory=dict)
+    recent_events: list[LogText] = Field(default_factory=list, max_length=200)
+    metadata: dict[MetadataKey, MetadataValue] = Field(default_factory=dict, max_length=16)
 
 
 class EvidenceItem(StrictModel):
